@@ -1,0 +1,64 @@
+# Starts the app exactly the way the judges will (docker compose, no keys, no .env)
+# and checks that port 3000 shows Payday.
+name: Docker start check
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  docker:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Confirm there is no .env file
+        run: test ! -f .env
+
+      - name: Build and start with docker compose
+        run: docker compose up -d --build
+
+      - name: Wait for the app on port 3000
+        run: |
+          for i in $(seq 1 30); do
+            if curl -fsS http://localhost:3000/api/health; then echo; exit 0; fi
+            sleep 2
+          done
+          docker compose logs
+          exit 1
+
+      - name: Main screen is Payday, not a default page
+        run: |
+          curl -fsS http://localhost:3000/ -o page.html
+          grep -q "<title>Payday" page.html
+          grep -q 'id="mic"' page.html
+          curl -fsS http://localhost:3000/js/app.js -o /dev/null
+          curl -fsS http://localhost:3000/styles.css -o /dev/null
+
+      - name: Demo data and API work without keys
+        run: |
+          curl -fsS http://localhost:3000/api/state | grep -q '"Sharma"'
+          curl -fsS http://localhost:3000/api/config | grep -q '"aiEnabled":false'
+          code=$(curl -s -o parse.json -w '%{http_code}' -X POST http://localhost:3000/api/parse -d '{"text":"test"}')
+          cat parse.json; echo
+          test "$code" = "503"
+          grep -q "key not set" parse.json
+
+      - name: Show logs
+        if: always()
+        run: docker compose logs
+
+      - name: Stop
+        if: always()
+        run: docker compose down -v
+
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm test
