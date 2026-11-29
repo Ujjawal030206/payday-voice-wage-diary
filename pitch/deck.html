@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Payday pitch deck</title>
+<style>
+  @page { size: 13.333in 7.5in; margin: 0; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: 'Segoe UI', 'Nirmala UI', system-ui, sans-serif; color: #1f2a24; background: #ddd; }
+  .slide { width: 13.333in; height: 7.5in; padding: 0.6in 0.75in; background: #f6f1e7; page-break-after: always;
+    position: relative; overflow: hidden; display: flex; flex-direction: column; }
+  .slide.dark { background: #1f2a24; color: #fff; }
+  .kicker { text-transform: uppercase; letter-spacing: 2px; font-size: 13pt; color: #c97f12; font-weight: 700; margin: 0 0 6px; }
+  h1 { font-size: 46pt; margin: 0 0 10px; line-height: 1.05; }
+  h2 { font-size: 30pt; margin: 0 0 18px; line-height: 1.15; }
+  p, li { font-size: 16pt; line-height: 1.45; }
+  ul { margin: 0; padding-left: 1.1em; }
+  li { margin-bottom: 8px; }
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 36px; flex: 1; }
+  .box { background: #fffdf8; border: 1px solid #e3dccd; border-radius: 16px; padding: 18px 22px; }
+  .dark .box { background: #2a3830; border-color: #3b4a41; }
+  .box h3 { margin: 0 0 8px; font-size: 17pt; color: #c97f12; }
+  .box p, .box li { font-size: 14pt; }
+  .quote { font-size: 20pt; background: #fffdf8; border-left: 6px solid #e8a33d; padding: 12px 18px; border-radius: 8px; margin: 6px 0; }
+  .say { font-size: 15pt; color: #4d5a52; margin: 0 0 12px; }
+  table { border-collapse: collapse; width: 100%; font-size: 13pt; }
+  th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid #e3dccd; vertical-align: top; }
+  th { color: #c97f12; }
+  .foot { position: absolute; bottom: 0.3in; left: 0.75in; right: 0.75in; font-size: 10pt; color: #8a8f87; }
+  .big { font-size: 64pt; font-weight: 800; color: #e8a33d; line-height: 1; }
+  .tag { display: inline-block; background: #e8a33d; color: #1f2a24; border-radius: 999px; padding: 4px 14px; font-weight: 700; font-size: 13pt; }
+  .steps { counter-reset: s; list-style: none; padding: 0; }
+  .steps li { counter-increment: s; padding-left: 46px; position: relative; }
+  .steps li::before { content: counter(s); position: absolute; left: 0; top: 0; width: 32px; height: 32px; border-radius: 50%;
+    background: #e8a33d; color: #1f2a24; font-weight: 800; text-align: center; line-height: 32px; font-size: 14pt; }
+</style>
+</head>
+<body>
+
+<section class="slide dark">
+  <p class="kicker">Wispr Flow × Scaler hackathon · Theme: Livelihoods and small business</p>
+  <h1>Payday</h1>
+  <p style="font-size:24pt;margin:0 0 24px">A voice wage diary for India's daily-wage construction workers.<br>
+  Say one sentence each evening. Never lose a day's pay to a missing record.</p>
+  <div class="cols" style="flex:0">
+    <div class="box"><h3>The worker says</h3><p>"Aaj Sharma thekedaar ke yahan Sector 62 mein poora din kaam kiya, 700 tay hua, 200 advance liya."</p></div>
+    <div class="box"><h3>Payday says back</h3><p>"Sharma ji, Sector 62, aaj, poora din, 700 rupaye, 200 advance. Sahi hai?" On "haan" it saves the entry and tells the worker their new balance.</p></div>
+  </div>
+</section>
+
+<section class="slide">
+  <p class="kicker">1 · Problem</p>
+  <h2>Workers are paid from the contractor's memory, not their own record</h2>
+  <div class="cols">
+    <div>
+      <ul>
+        <li>Masons, helpers, painters and loaders are hired in cash, often by a different contractor each week.</li>
+        <li>Nobody writes down days worked, advances taken or the agreed rate. Only the contractor keeps a register.</li>
+        <li>Pay day comes 2 to 4 weeks later. If the contractor says 14 days and the worker says 18, the worker has nothing to show and usually accepts less.</li>
+        <li>A typical settlement loses ₹1,000 to ₹3,000, about a week of food for the family back home.</li>
+      </ul>
+    </div>
+    <div>
+      <div class="box" style="margin-bottom:16px"><h3>How often</h3><p>Every working day (logging) and every settlement (the loss). This is a weekly-to-monthly event for each worker.</p></div>
+      <div class="box"><h3>Evidence it is widespread</h3><p>Construction-tech startup projecthero reported that 87% of construction workers in India don't receive the government-mandated daily minimum wage.</p></div>
+    </div>
+  </div>
+  <p class="foot">Source: projecthero, reported by IndianWeb2 (May 2023).</p>
+</section>
+
+<section class="slide">
+  <p class="kicker">1 · Solution</p>
+  <h2>Payday: speak, hear it back, say "haan"</h2>
+  <div class="cols">
+    <ol class="steps">
+      <li><b>Log work:</b> one sentence with contractor, site, full or half day, rate and advance. Missing details are asked one at a time.</li>
+      <li><b>Confirm:</b> Payday reads it back. Nothing is saved without "haan". "Nahi, 750 tha" fixes it on the spot.</li>
+      <li><b>Ask any time:</b> "Sharma ji ka kitna baaki hai?" gives days, earnings, advances, payments and the balance due.</li>
+      <li><b>Settle up:</b> "Sharma ji ko hisaab bhejo" sends a dated day-by-day summary on WhatsApp.</li>
+      <li><b>If refused:</b> "Shikayat karni hai" connects to a helpline and gives the full record to take along.</li>
+    </ol>
+    <div>
+      <div class="box" style="margin-bottom:14px"><h3>A daily reason to use it</h3><p>Construction workers need 90 days of work in a year to register with their state's welfare board (BOCW), which brings accident cover, pension and scholarships. Payday counts those days: "Is saal kitne din kaam hua?" → "75 din. 15 aur chahiye."</p></div>
+      <div class="box"><h3>Fair-pay check</h3><p>If the agreed rate is below the minimum daily wage, Payday says so out loud, right after the entry is saved.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide">
+  <p class="kicker">Why voice comes first</p>
+  <h2>For these workers, speaking is the only interface that works</h2>
+  <div class="cols">
+    <ul>
+      <li><b>Literacy and language:</b> many can't read or type easily, and speak Bhojpuri, Maithili or Odia day to day. A typed form would go unused.</li>
+      <li><b>The work itself:</b> hands are covered in cement until evening. One sentence on the walk home takes about 15 seconds.</li>
+      <li><b>The deals are spoken:</b> rates and advances are agreed out loud on site, so the record is captured the same way, in the worker's own voice, with a timestamp. Each entry keeps its voice clip.</li>
+    </ul>
+    <div>
+      <div class="box" style="margin-bottom:14px"><h3>Built for messy speech</h3><p>Hindi in Devanagari or Roman script, English, and Bhojpuri words in one sentence. Number words like "saat sau", "dedh hazaar" and "साढ़े सात सौ". Sound-alike names (Sharma = Sarma = शर्मा).</p></div>
+      <div class="box"><h3>When speech fails</h3><p>Noise → retry prompt → one short question at a time → big number pad and name buttons. A suspicious rate gets a check: "7000 rupaye? Ya 700?" After two silences, Payday ends politely.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide">
+  <p class="kicker">2 · Who it is for</p>
+  <h2>Daily-wage construction workers, starting at the labour chowk</h2>
+  <div class="cols">
+    <div>
+      <p class="big" style="font-size:50pt">6 crore+</p>
+      <p style="margin-top:6px">construction workers in India face wage theft, delayed payments and limited access to government benefits (MIT Solve).</p>
+      <p><b>Primary user:</b> migrant masons, helpers and loaders from Bihar, UP, Odisha and Jharkhand working in Delhi NCR, Pune, Surat and Bengaluru, using basic phones and paid in cash.</p>
+    </div>
+    <div>
+      <div class="box" style="margin-bottom:14px"><h3>Also benefit</h3><ul><li>Their families, since a large share of these wages is sent home.</li><li>Labour NGOs and unions, which get dated evidence instead of word against word.</li><li>Honest contractors, who have fewer disputes at settlement.</li></ul></div>
+      <div class="box"><h3>Beachhead</h3><p>500 workers at 5 labour chowks in Delhi NCR, run with a local labour NGO.</p></div>
+    </div>
+  </div>
+  <p class="foot">Source: MIT Solve solution listing (solve.mit.edu/solutions/85771).</p>
+</section>
+
+<section class="slide">
+  <p class="kicker">3 · What it depends on</p>
+  <h2>Every paid service has a free or offline fallback</h2>
+  <table>
+    <tr><th>Piece</th><th>What we use today</th><th>If it gets costly or stops working</th></tr>
+    <tr><td>Speech to text</td><td>Browser Web Speech API (hi-IN, en-IN). Free in Chrome and Edge.</td><td>Swap in a self-hosted open-source Indic speech model. The keypad and name buttons always work.</td></tr>
+    <tr><td>Understanding</td><td>Our own rule-based Hindi/Hinglish/Bhojpuri parser on the server. No API key, no per-call cost.</td><td>Nothing to lose: it is our code. It runs offline.</td></tr>
+    <tr><td>AI fallback (optional)</td><td>Claude (Anthropic API) reads only the sentences our parser can't, and returns the same fields.</td><td>Turn it off (unset the key). The app keeps working. Off by default.</td></tr>
+    <tr><td>Spoken replies</td><td>Browser speechSynthesis in Hindi and English. Free.</td><td>Pre-recorded audio prompts, since replies come from fixed templates.</td></tr>
+    <tr><td>Sharing</td><td>WhatsApp click-to-chat link. Free, with no API.</td><td>SMS, or a printed summary at the NGO desk.</td></tr>
+    <tr><td>Keypad phones (next)</td><td>Toll-free IVR line through a telephony provider. Paid per minute.</td><td>A missed-call-and-callback scheme, funded by NGO or CSR partners.</td></tr>
+  </table>
+</section>
+
+<section class="slide">
+  <p class="kicker">4 · Launch plan</p>
+  <h2>Chowk by chowk, through people workers already trust</h2>
+  <div class="cols">
+    <ol class="steps">
+      <li><b>Month 1–3: pilot.</b> Volunteers from a labour NGO set up Payday with workers at 5 Delhi NCR chowks during the 7–9 am hiring rush.</li>
+      <li><b>Hook:</b> welfare-board registration camps. Payday's day count is the proof of 90 days that workers need.</li>
+      <li><b>Spread:</b> every WhatsApp summary a worker sends reaches a contractor and other workers on the same site.</li>
+      <li><b>Scale:</b> add the toll-free IVR for keypad phones, then expand city by city with unions and NGOs.</li>
+    </ol>
+    <div>
+      <div class="box" style="margin-bottom:14px"><h3>Who pays (not the worker)</h3><p>NGOs, unions and CSR budgets pay per worker supported. Later, with the worker's consent, a verified work history helps with small loans and insurance.</p></div>
+      <div class="box"><h3>How we'll know it works (3 months)</h3><ul><li>70% of days worked are logged by week 8.</li><li>The short-payment gap halves against a baseline survey.</li><li>60% of workers are still logging in month 3.</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide">
+  <p class="kicker">Learning from others</p>
+  <h2>What failed before, and what Payday does differently</h2>
+  <table>
+    <tr><th>Startup</th><th>What happened</th><th>Payday's answer</th></tr>
+    <tr><td>Babajob (blue-collar jobs)</td><td>Had 8.5M job seekers but reportedly ran out of funding. Sold to Quikr in 2017.</td><td>The worker never pays. NGOs, unions and CSR budgets fund it from the start.</td></tr>
+    <tr><td>Koo / Vokal (Indian-language social)</td><td>Shut down. One analysis blames asking users to type in regional scripts.</td><td>Speech in, speech out. Typing is only a backup.</td></tr>
+    <tr><td>Gram Vaani Shramik Vaani (worker IVR)</td><td>Good reach, but an independent review found limited impact on working conditions.</td><td>Daily value (balance and the 90-day count), not just grievances, plus NGO partners for enforcement.</td></tr>
+    <tr><td>Khatabook / OkCredit (shop ledgers)</td><td>Layoffs. OkCredit raised about $90M but couldn't scale.</td><td>The ledger feeds welfare-board access and, later, credit. It is not the whole business.</td></tr>
+  </table>
+  <p class="foot">Sources: The Ken; Inc42; Outlook Business; Laudes Foundation lesson note on Shramik Vaani; Entrackr.</p>
+</section>
+
+<section class="slide dark">
+  <p class="kicker">Risk, honestly</p>
+  <h2>A record doesn't force anyone to pay</h2>
+  <div class="cols">
+    <div class="box"><h3>Biggest risk: fear of losing work</h3><p>A worker who sends a summary or complains may not be hired the next morning. So the ledger is private by default, sending is always the worker's choice, and complaints go through an NGO or union, not a one-on-one confrontation. The pilot measures how often summaries are sent and money is recovered, not just logins.</p></div>
+    <div class="box"><h3>Second risk: speech errors</h3><p>Strong accents on a noisy site cause mistakes. Every entry is read back before saving, numbers are double-checked, and there is always a keypad fallback. The pilot tracks the share of entries corrected.</p></div>
+  </div>
+  <p style="margin-top:22px"><span class="tag">Working prototype</span>&nbsp; Web app with voice in Hindi, Hinglish and English · docker compose up · no API keys needed · 22 automated tests</p>
+</section>
+
+</body>
+</html>

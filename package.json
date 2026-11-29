@@ -1,0 +1,19 @@
+{
+  "name": "payday-voice-wage-diary",
+  "version": "1.0.0",
+  "description": "Payday: a voice-first wage diary for daily-wage construction workers in India.",
+  "type": "module",
+  "private": true,
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test test/*.test.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "optionalDependencies": {
+    "@anthropic-ai/sdk": "^1.14.0"
+  },
+  "license": "MIT"
+}

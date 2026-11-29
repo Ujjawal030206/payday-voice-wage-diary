@@ -1,0 +1,17 @@
+services:
+  payday:
+    build: .
+    ports:
+      - "3000:3000"
+    environment:
+      # All optional. The app starts and works without any of them.
+      - ANTHROPIC_API_KEY=${ANTHROPIC_API_KEY:-}
+      - CLAUDE_MODEL=${CLAUDE_MODEL:-claude-opus-5-5}
+      - HELPLINE_NUMBER=${HELPLINE_NUMBER:-}
+      - MIN_DAILY_WAGE=${MIN_DAILY_WAGE:-700}
+    volumes:
+      - payday-data:/app/data
+    restart: unless-stopped
+
+volumes:
+  payday-data:

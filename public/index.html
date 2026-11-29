@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="hi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Payday · बोलकर हिसाब</title>
+  <meta name="description" content="Payday: a voice wage diary for daily-wage workers.">
+  <meta name="theme-color" content="#1f2a24">
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="top">
+    <div class="brand"><img src="/icon.svg" alt="" width="30" height="30"><span>Payday</span></div>
+    <nav class="tabs" role="tablist">
+      <button role="tab" class="tab active" data-tab="call" aria-selected="true">बोलिए · Speak</button>
+      <button role="tab" class="tab" data-tab="ledger" aria-selected="false">हिसाब · Ledger</button>
+    </nav>
+  </header>
+
+  <div id="banner" class="banner" hidden></div>
+
+  <main>
+    <section id="call" class="panel">
+      <div class="bubble" aria-live="polite">
+        <p id="say-hi" class="say-hi">…</p>
+        <p id="say-en" class="say-en"></p>
+        <button id="replay" class="replay" title="Hear it again" aria-label="Hear it again">🔊</button>
+      </div>
+
+      <p id="heard" class="heard"></p>
+
+      <div id="keypad" class="keypad" hidden>
+        <div id="kp-names" class="kp-names"></div>
+        <output id="kp-value" class="kp-value"></output>
+        <div class="kp-grid">
+          <button>1</button><button>2</button><button>3</button>
+          <button>4</button><button>5</button><button>6</button>
+          <button>7</button><button>8</button><button>9</button>
+          <button data-k="del" aria-label="delete">⌫</button><button>0</button><button data-k="ok" class="kp-ok">✓</button>
+        </div>
+      </div>
+
+      <div class="mic-wrap">
+        <canvas id="wave" width="600" height="90" aria-hidden="true"></canvas>
+        <button id="mic" class="mic" aria-label="Tap and speak">
+          <svg viewBox="0 0 24 24" width="46" height="46" aria-hidden="true"><path fill="currentColor" d="M12 15a3.5 3.5 0 0 0 3.5-3.5v-6a3.5 3.5 0 1 0-7 0v6A3.5 3.5 0 0 0 12 15Zm6-3.5a1 1 0 1 0-2 0 4 4 0 0 1-8 0 1 1 0 1 0-2 0 6 6 0 0 0 5 5.91V20H8.5a1 1 0 1 0 0 2h7a1 1 0 1 0 0-2H13v-2.59a6 6 0 0 0 5-5.91Z"/></svg>
+        </button>
+        <p id="mic-hint" class="mic-hint">दबाइए और बोलिए · Tap and speak</p>
+      </div>
+
+      <div id="action" class="action" hidden></div>
+
+      <form id="typebox" class="typebox" autocomplete="off">
+        <input id="typed" placeholder="या लिखिए… / or type what you'd say" aria-label="Type instead of speaking">
+        <button type="submit">भेजें</button>
+      </form>
+
+      <details class="demo">
+        <summary>Demo panel (for judges)</summary>
+        <div class="demo-row">
+          <button data-demo="reminder">⏰ Simulate 9 pm call</button>
+          <button data-demo="noise">📢 Simulate noisy audio</button>
+          <button data-demo="silence">🤫 Simulate silence</button>
+          <button data-demo="reset">↺ Reset demo data</button>
+        </div>
+        <p class="demo-note">Tap a sentence to send it as if it was spoken:</p>
+        <div id="phrases" class="phrases"></div>
+        <p id="ai-status" class="demo-note"></p>
+      </details>
+    </section>
+
+    <section id="ledger" class="panel" hidden>
+      <div id="bocw" class="bocw"></div>
+      <div id="cards" class="cards"></div>
+      <button id="download" class="download">⬇ मेरा पूरा रिकॉर्ड · Download my record</button>
+    </section>
+  </main>
+
+  <script type="module" src="/js/app.js"></script>
+</body>
+</html>
