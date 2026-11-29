@@ -5,6 +5,14 @@ import { createStore, summary, daysLastYear, inr, summaryText } from './ledger.j
 const $ = (s) => document.querySelector(s);
 const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
 
+// Shown under the mic so a first-time user (or judge) knows what to say.
+const TRY = [
+  'आज शर्मा जी के यहाँ पूरा दिन, 700 रुपये',
+  'शर्मा जी का कितना बाकी है?',
+  'Sarma ji ne hazaar diye',
+  'इस साल कितने दिन काम हुआ?',
+];
+
 const PHRASES = [
   'आज शर्मा ठेकेदार के यहां सेक्टर 62 में पूरा दिन काम किया 700 तय हुआ 200 एडवांस लिया',
   'haan',
@@ -43,9 +51,9 @@ function queueSave() {
   clearTimeout(saveTimer);
   saveTimer = setTimeout(() => {
     fetch('/api/state', { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(store.state) })
-      .catch(() => showBanner('Could not save to the server. Your last change may be lost.'));
+      .catch(() => showBanner('Could not save to the server. Check that Payday is still running, then try again.'));
   }, 150);
-  renderLedger();
+  renderKhata();
 }
 
 async function aiParse(text) {
@@ -53,9 +61,36 @@ async function aiParse(text) {
   return r.ok ? r.json() : null;
 }
 
+// ---------- conversation history ----------
+const turns = [];
+function addTurn(t) {
+  turns.push(t);
+  if (turns.length > 14) turns.shift();
+  renderConvo();
+}
+
+function renderConvo() {
+  const ol = $('#convo');
+  ol.innerHTML = '';
+  const lastPayday = turns.map((t) => t.who).lastIndexOf('payday');
+  turns.forEach((t, i) => {
+    const li = document.createElement('li');
+    li.className = `turn ${t.who}${i === lastPayday ? ' latest' : ''}`;
+    if (t.who === 'payday') {
+      const hi = document.createElement('p'); hi.className = 't-hi'; hi.textContent = t.hi;
+      const en = document.createElement('p'); en.className = 't-en'; en.textContent = t.en;
+      li.append(hi, en);
+    } else {
+      li.textContent = t.text;
+    }
+    ol.append(li);
+  });
+  ol.scrollTop = ol.scrollHeight;
+}
+
 // ---------- speaking ----------
 let voices = [];
-const loadVoices = () => { voices = speechSynthesis?.getVoices?.() || []; };
+const loadVoices = () => { voices = window.speechSynthesis?.getVoices?.() || []; };
 if ('speechSynthesis' in window) { loadVoices(); speechSynthesis.onvoiceschanged = loadVoices; }
 
 function speak(reply, after) {
@@ -66,9 +101,9 @@ function speak(reply, after) {
   u.lang = lang;
   u.rate = 0.95;
   u.voice = voices.find((v) => v.lang === lang) || voices.find((v) => v.lang.startsWith(lang.slice(0, 2))) || null;
-  setMic('speaking');
-  u.onend = () => { setMic('idle'); after?.(); };
-  u.onerror = () => { setMic('idle'); };
+  setMode('speaking');
+  u.onend = () => { setMode('idle'); after?.(); };
+  u.onerror = () => setMode('idle');
   speechSynthesis.speak(u);
 }
 
@@ -112,10 +147,11 @@ function drawWave(flat = false) {
   const c = $('#wave'), g = c.getContext('2d');
   g.clearRect(0, 0, c.width, c.height);
   g.lineWidth = 3;
-  g.strokeStyle = listening ? '#b3402a' : '#d9cfbb';
+  g.lineCap = 'round';
+  g.strokeStyle = listening ? '#e2553a' : '#3b4147';
   g.beginPath();
   if (flat || !analyser) {
-    g.moveTo(0, c.height / 2); g.lineTo(c.width, c.height / 2); g.stroke();
+    g.moveTo(8, c.height / 2); g.lineTo(c.width - 8, c.height / 2); g.stroke();
     return;
   }
   const data = new Uint8Array(analyser.fftSize);
@@ -131,14 +167,14 @@ function drawWave(flat = false) {
 async function listen() {
   if (listening) { rec?.stop(); return; }
   if (!SR) {
-    showBanner('This browser has no speech recognition. Use Chrome or Edge, or type below.');
+    showBanner('This browser can\'t recognise speech. Open Payday in Chrome or Edge, or type in the box below the mic.');
     $('#typed').focus();
     return;
   }
-  speechSynthesis?.cancel();
+  window.speechSynthesis?.cancel();
   listening = true;
-  setMic('listening');
-  $('#heard').textContent = '';
+  setMode('listening');
+  showHeard('');
   await startAudio();
   let finalText = '', conf = 0, handled = false;
   rec = new SR();
@@ -151,16 +187,16 @@ async function listen() {
     for (const r of e.results) {
       if (r.isFinal) { finalText += r[0].transcript; conf = r[0].confidence; } else interim += r[0].transcript;
     }
-    $('#heard').textContent = finalText || interim;
+    showHeard(finalText || interim);
   };
   rec.onerror = (e) => {
     if (e.error === 'no-speech') { handled = true; finish(() => respond(dialog.silence())); }
     else if (e.error === 'not-allowed' || e.error === 'service-not-allowed') {
-      handled = true; finish(); showBanner('Microphone permission is blocked. Allow it in the address bar, or type below.');
+      handled = true; finish(); showBanner('The microphone is blocked. Allow it from the lock icon in the address bar, or type below the mic.');
     } else if (e.error === 'network') {
-      handled = true; finish(); showBanner('Speech service is unreachable (needs internet in Chrome). You can type below.');
+      handled = true; finish(); showBanner('Chrome needs internet to recognise speech. Connect and try again, or type below the mic.');
     } else if (e.error === 'audio-capture') {
-      handled = true; finish(); showBanner('No microphone found. You can type below.');
+      handled = true; finish(); showBanner('No microphone found. Plug one in, or type below the mic.');
     }
   };
   rec.onend = () => {
@@ -176,23 +212,35 @@ async function listen() {
 
 function finish(next) {
   listening = false;
-  setMic('idle');
+  setMode('idle');
   stopAudio();
+  showHeard('');
   // wait a tick so MediaRecorder.onstop has produced the clip
   setTimeout(() => next?.(), 120);
 }
 
-function setMic(mode) {
+function showHeard(text) {
+  $('#heard').hidden = !text;
+  $('#heard').textContent = text;
+}
+
+const STATUS = {
+  idle: ['Payday लाइन तैयार है', 'दबाइए और बोलिए'],
+  listening: ['सुन रहा हूँ…', 'बोलना खत्म हो तो रुक जाइए'],
+  speaking: ['Payday बोल रहा है', 'बीच में बोलना हो तो दबाइए'],
+};
+function setMode(mode) {
   const m = $('#mic');
   m.classList.toggle('listening', mode === 'listening');
   m.classList.toggle('speaking', mode === 'speaking');
-  $('#mic-hint').textContent = mode === 'listening' ? 'सुन रहा हूँ… · Listening…'
-    : mode === 'speaking' ? 'बोल रहा हूँ… दबाकर रोकें · Tap to interrupt' : 'दबाइए और बोलिए · Tap and speak';
+  $('#call').dataset.mode = mode;
+  $('#status').textContent = STATUS[mode][0];
+  $('#mic-hint').textContent = STATUS[mode][1];
 }
 
 // ---------- one turn ----------
 async function run(text, fromMic = false) {
-  $('#heard').textContent = text;
+  addTurn({ who: 'you', text });
   const reply = await dialog.handle(text);
   if (reply.captureClip && fromMic && lastClip) heldClip = lastClip;
   if (reply.captureClip && !fromMic) heldClip = null;
@@ -200,15 +248,14 @@ async function run(text, fromMic = false) {
 }
 
 function respond(reply) {
-  $('#say-hi').textContent = reply.hi;
-  $('#say-en').textContent = reply.en;
+  addTurn({ who: 'payday', hi: reply.hi, en: reply.en });
   hideKeypad();
   if (reply.keypad || (reply.buttons && reply.buttons.length)) showKeypad(reply.buttons || [], reply.keypad);
   $('#action').hidden = true;
   if (reply.action) showAction(reply.action);
   if (reply.savedEntryId && heldClip) uploadClip(reply.savedEntryId, heldClip);
   if (reply.saved) heldClip = null;
-  if (reply.showCard) flashCard(reply.showCard);
+  if (reply.showCard) markRow(reply.showCard, reply.savedEntryId);
   const autoListen = reply.expectAnswer && !reply.keypad && SR;
   speak(reply, autoListen ? () => listen() : null);
 }
@@ -217,8 +264,8 @@ async function uploadClip(entryId, blob) {
   try {
     await fetch(`/api/clips/${entryId}`, { method: 'POST', body: blob });
     const e = store.state.entries.find((x) => x.id === entryId);
-    if (e) { e.hasClip = true; renderLedger(); }
-  } catch { /* clip is optional */ }
+    if (e) { e.hasClip = true; renderKhata(); }
+  } catch { /* the clip is optional */ }
 }
 
 // ---------- keypad ----------
@@ -232,6 +279,7 @@ function showKeypad(names, digits) {
   $('#kp-names').innerHTML = '';
   for (const n of names) {
     const b = document.createElement('button');
+    b.type = 'button';
     b.textContent = n;
     b.onclick = () => run(n);
     $('#kp-names').append(b);
@@ -251,22 +299,25 @@ $('.kp-grid').addEventListener('click', (e) => {
 function showAction(a) {
   const box = $('#action');
   box.hidden = false;
+  box.innerHTML = '';
+  const h = document.createElement('h3');
   if (a.type === 'whatsapp') {
-    box.innerHTML = `<h3>व्हाट्सऐप पर हिसाब · Send on WhatsApp</h3><pre></pre><a target="_blank" rel="noopener">WhatsApp खोलें</a>`;
-    box.querySelector('pre').textContent = a.text;
-    box.querySelector('a').href = a.url;
+    h.textContent = 'व्हाट्सऐप पर हिसाब भेजें';
+    const pre = document.createElement('pre'); pre.textContent = a.text;
+    const link = document.createElement('a'); link.href = a.url; link.target = '_blank'; link.rel = 'noopener';
+    link.textContent = 'WhatsApp खोलें';
+    box.append(h, pre, link);
     window.open(a.url, '_blank', 'noopener');
   } else if (a.type === 'helpline') {
-    box.innerHTML = `<h3>मदद · Help</h3><p></p><button type="button">⬇ रिकॉर्ड डाउनलोड करें</button>`;
-    const p = box.querySelector('p');
+    h.textContent = 'मदद लाइन';
+    const p = document.createElement('p');
     if (a.number) {
-      p.textContent = 'Labour helpline: ';
-      const link = document.createElement('a');
-      link.href = `tel:${a.number}`;
-      link.textContent = `📞 ${a.number}`;
+      const link = document.createElement('a'); link.href = `tel:${a.number}`; link.textContent = `कॉल करें ${a.number}`;
       p.append(link);
-    } else p.textContent = 'Helpline number not set. Add HELPLINE_NUMBER to .env.';
-    box.querySelector('button').onclick = downloadRecord;
+    } else p.textContent = 'No helpline number is set. Add HELPLINE_NUMBER to the .env file.';
+    const dl = document.createElement('button'); dl.type = 'button'; dl.textContent = 'पूरा हिसाब डाउनलोड करें';
+    dl.onclick = downloadRecord;
+    box.append(h, p, dl);
   }
 }
 
@@ -275,84 +326,141 @@ function downloadRecord() {
   const text = st.contractors.map((c) => summaryText(st, c, st.worker)).join('\n\n------------------------------\n\n');
   const a = document.createElement('a');
   a.href = URL.createObjectURL(new Blob([text], { type: 'text/plain;charset=utf-8' }));
-  a.download = `payday-record-${store.today()}.txt`;
+  a.download = `payday-hisaab-${store.today()}.txt`;
   a.click();
   URL.revokeObjectURL(a.href);
 }
 
-// ---------- ledger screen ----------
-const openCards = new Set();
-function renderLedger() {
-  if (!store) return;
-  const st = store.state;
-  const d = daysLastYear(st, store.today());
-  $('#bocw').innerHTML = `<small>पिछले 12 महीने · Last 12 months</small><br><b>${d} / 90</b> दिन काम
-    <div class="bar"><span style="width:${Math.min(100, (d / 90) * 100)}%"></span></div>
-    <small>${d >= 90 ? 'Eligible to register with the construction welfare board (BOCW).'
-      : `${90 - d} more days to qualify for the construction welfare board (BOCW).`}</small>`;
-  const cards = $('#cards');
-  cards.innerHTML = '';
-  const sorted = [...st.contractors].sort((a, b) => summary(st, b.id).balance - summary(st, a.id).balance);
-  for (const c of sorted) {
-    const s = summary(st, c.id);
-    const card = document.createElement('article');
-    card.className = 'card';
-    card.id = `card-${c.id}`;
-    card.innerHTML = `<button class="card-head"><h3></h3><span class="due ${s.balance <= 0 ? 'zero' : ''}">${inr(s.balance)}</span></button>
-      <div class="stats"><span>दिन<b>${s.days}</b></span><span>कमाई<b>${inr(s.earned)}</b></span>
-      <span>एडवांस<b>${inr(s.advance)}</b></span><span>मिला<b>${inr(s.paid)}</b></span></div>`;
-    card.querySelector('h3').textContent = `${c.nameHi || c.name} जी · ${c.name}`;
-    const list = document.createElement('div');
-    list.className = 'entries';
-    list.hidden = !openCards.has(c.id);
-    const rows = [...s.entries.map((e) => ({ ...e, t: 'e' })), ...s.payments.map((p) => ({ ...p, t: 'p' }))]
-      .sort((a, b) => b.date.localeCompare(a.date));
-    for (const r of rows) {
-      const row = document.createElement('div');
-      row.className = 'entry';
-      const label = document.createElement('span');
-      if (r.t === 'p') { label.className = 'paid'; label.textContent = `${r.date} · मिला ${inr(r.amount)}`; }
-      else {
-        label.textContent = `${r.date} · ${r.dayType === 'half' ? 'आधा दिन' : 'पूरा दिन'} ${inr(r.rate)}`
-          + `${r.advance ? ` · एडवांस ${inr(r.advance)}` : ''}${r.site ? ` · ${r.site}` : ''}`;
+// ---------- the khata ----------
+const openRows = new Set();
+let freshEntry = null;
+const shortDate = (iso) => {
+  const [, m, d] = iso.split('-').map(Number);
+  return `${d} ${['जन', 'फ़र', 'मार्च', 'अप्रै', 'मई', 'जून', 'जुला', 'अग', 'सित', 'अक्टू', 'नवं', 'दिसं'][m - 1]}`;
+};
+
+function tallySvg(done, target = 90) {
+  const groups = Math.ceil(target / 5), gw = 34, h = 44;
+  let s = `<svg class="tally-marks" viewBox="0 0 ${groups * gw} ${h}" role="img" aria-label="${done} of ${target} days">`;
+  for (let g = 0; g < groups; g++) {
+    for (let k = 0; k < 5; k++) {
+      const n = g * 5 + k;
+      const cls = n < done ? 't-on' : 't-off';
+      const j = (((n * 37) % 7) - 3) * 0.45; // small, repeatable wobble so it looks hand drawn
+      if (k < 4) {
+        const x = g * gw + 5 + k * 6;
+        s += `<line class="${cls}" x1="${(x + j * 0.4).toFixed(1)}" y1="${(7 + Math.abs(j)).toFixed(1)}" x2="${(x - j * 0.4).toFixed(1)}" y2="${h - 5}"/>`;
+      } else {
+        s += `<line class="${cls}" x1="${g * gw + 1}" y1="${h - 11 + j}" x2="${g * gw + 28}" y2="${12 - j}"/>`;
       }
-      row.append(label);
-      if (r.t === 'e' && r.hasClip) {
-        const play = document.createElement('button');
-        play.className = 'play';
-        play.textContent = '▶ आवाज़';
-        play.title = 'Play the original voice note';
-        play.onclick = () => new Audio(`/api/clips/${r.id}`).play();
-        row.append(play);
-      }
-      list.append(row);
     }
-    card.append(list);
-    card.querySelector('.card-head').onclick = () => {
-      list.hidden = !list.hidden;
-      list.hidden ? openCards.delete(c.id) : openCards.add(c.id);
-    };
-    cards.append(card);
   }
+  return `${s}</svg>`;
 }
 
-function flashCard(id) {
-  openCards.add(id);
-  renderLedger();
-  const el = document.getElementById(`card-${id}`);
+function renderKhata() {
+  if (!store) return;
+  const st = store.state;
+  const today = store.today();
+  const w = st.worker || {};
+  $('#worker-name').textContent = w.name ? `${w.name} जी` : '';
+  $('#worker-place').textContent = w.state || '';
+  $('#khata-title').textContent = w.name ? `${w.name} का खाता` : 'मेरा खाता';
+  const [y, m, d] = today.split('-').map(Number);
+  $('#khata-date').textContent = new Date(y, m - 1, d).toLocaleDateString('hi-IN', { day: 'numeric', month: 'long', year: 'numeric' });
+
+  const rows = st.contractors.map((c) => ({ c, s: summary(st, c.id) }))
+    .sort((a, b) => b.s.balance - a.s.balance || b.s.days - a.s.days);
+  $('#total-due').textContent = inr(rows.reduce((t, r) => t + Math.max(0, r.s.balance), 0));
+
+  const ledger = $('#cards');
+  ledger.innerHTML = '';
+  if (!rows.length) {
+    ledger.innerHTML = '<p class="hand">अभी कोई हिसाब नहीं है। बोलिए: "आज शर्मा जी के यहाँ पूरा दिन, 700 रुपये"</p>';
+  }
+  for (const { c, s } of rows) {
+    const row = document.createElement('div');
+    row.className = 'row';
+    row.id = `row-${c.id}`;
+    const main = document.createElement('button');
+    main.type = 'button';
+    main.className = 'row-main';
+    main.setAttribute('aria-expanded', String(openRows.has(c.id)));
+    const name = document.createElement('span'); name.className = 'row-name';
+    name.textContent = `${c.nameHi || c.name} जी`;
+    if (c.nameHi && c.nameHi !== c.name) { const sm = document.createElement('small'); sm.textContent = c.name; name.append(sm); }
+    const days = document.createElement('span'); days.textContent = String(s.days);
+    const due = document.createElement('span'); due.className = `row-due${s.balance <= 0 ? ' settled' : ''}`;
+    due.textContent = s.balance <= 0 ? 'चुकता' : inr(s.balance);
+    main.append(name, days, due);
+    row.append(main);
+
+    const detail = document.createElement('div');
+    detail.className = 'row-detail';
+    detail.hidden = !openRows.has(c.id);
+    const sum = document.createElement('p');
+    sum.className = 'row-sum';
+    sum.innerHTML = `<span>कमाई <b>${inr(s.earned)}</b></span><span>एडवांस <b>${inr(s.advance)}</b></span><span>मिला <b>${inr(s.paid)}</b></span>`;
+    detail.append(sum);
+    const items = [...s.entries.map((e) => ({ ...e, t: 'e' })), ...s.payments.map((p) => ({ ...p, t: 'p' }))]
+      .sort((a, b) => b.date.localeCompare(a.date) || (b.createdAt || '').localeCompare(a.createdAt || ''));
+    for (const it of items.slice(0, 6)) {
+      const line = document.createElement('div');
+      line.className = `entry${it.t === 'p' ? ' paid' : ''}${it.id === freshEntry ? ' just-written' : ''}`;
+      const dt = document.createElement('span'); dt.className = 'e-date'; dt.textContent = shortDate(it.date);
+      const what = document.createElement('span'); what.className = 'e-what';
+      what.textContent = it.t === 'p' ? `मिला ${inr(it.amount)}`
+        : `${it.dayType === 'half' ? 'आधा दिन' : 'पूरा दिन'} ${inr(it.rate)}${it.advance ? `, एडवांस ${inr(it.advance)}` : ''}${it.site ? `, ${it.site}` : ''}`;
+      line.append(dt, what);
+      if (it.t === 'e' && it.hasClip) {
+        const play = document.createElement('button');
+        play.type = 'button';
+        play.className = 'play';
+        play.textContent = '▶ आवाज़';
+        play.title = 'Play the voice note recorded with this entry';
+        play.onclick = () => new Audio(`/api/clips/${it.id}`).play();
+        line.append(play);
+      }
+      detail.append(line);
+    }
+    if (items.length > 6) {
+      const more = document.createElement('div');
+      more.className = 'entry';
+      more.innerHTML = `<span class="e-date"></span><span class="e-what">…और ${items.length - 6} पुरानी एंट्री (डाउनलोड में)</span>`;
+      detail.append(more);
+    }
+    row.append(detail);
+    main.onclick = () => {
+      detail.hidden = !detail.hidden;
+      detail.hidden ? openRows.delete(c.id) : openRows.add(c.id);
+      main.setAttribute('aria-expanded', String(!detail.hidden));
+    };
+    ledger.append(row);
+  }
+
+  const done = daysLastYear(st, today);
+  const left = Math.max(0, 90 - done);
+  $('#bocw').innerHTML = `<p class="tally-title">वेलफेयर बोर्ड के लिए काम के दिन</p><div class="tally-body">${tallySvg(done)}
+    <p class="tally-note"><b>${done} / 90 दिन</b> पिछले 12 महीनों में। ${left
+      ? `${left} दिन और, फिर मज़दूर कल्याण बोर्ड (BOCW) में रजिस्टर कर सकते हैं।`
+      : 'आप मज़दूर कल्याण बोर्ड (BOCW) में रजिस्टर कर सकते हैं।'}<br>
+    ${left ? `${left} more days of work and you can register with the construction welfare board.`
+      : 'You can register with the construction welfare board.'}</p></div>`;
+  freshEntry = null;
+}
+
+function markRow(id, entryId) {
+  openRows.add(id);
+  freshEntry = entryId || null;
+  renderKhata();
+  const el = document.getElementById(`row-${id}`);
   if (el) { el.classList.remove('flash'); void el.offsetWidth; el.classList.add('flash'); }
 }
 
 // ---------- tabs, banner, demo ----------
 function showTab(name) {
-  document.querySelectorAll('.tab').forEach((t) => {
-    const on = t.dataset.tab === name;
-    t.classList.toggle('active', on);
-    t.setAttribute('aria-selected', String(on));
-  });
-  $('#call').hidden = name !== 'call';
-  $('#ledger').hidden = name !== 'ledger';
-  if (name === 'ledger') renderLedger();
+  document.body.dataset.tab = name;
+  document.querySelectorAll('.tab').forEach((t) => t.setAttribute('aria-selected', String(t.dataset.tab === name)));
 }
 
 function showBanner(msg) {
@@ -360,9 +468,17 @@ function showBanner(msg) {
   $('#banner').hidden = false;
 }
 
-function setupDemo() {
+function setupChips() {
+  for (const p of TRY) {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.textContent = p;
+    b.onclick = () => run(p);
+    $('#try-chips').append(b);
+  }
   for (const p of PHRASES) {
     const b = document.createElement('button');
+    b.type = 'button';
     b.textContent = p;
     b.onclick = () => run(p);
     $('#phrases').append(b);
@@ -375,23 +491,23 @@ function setupDemo() {
       if (k === 'silence') respond(dialog.silence());
       if (k === 'reset') {
         const st = await fetch('/api/reset', { method: 'POST' }).then((r) => r.json());
-        store.state.worker = st.worker; store.state.contractors = st.contractors;
-        store.state.entries = st.entries; store.state.payments = st.payments;
-        renderLedger();
+        Object.assign(store.state, st);
+        turns.length = 0;
+        renderKhata();
         respond(dialog.greet());
       }
     };
   });
   $('#ai-status').textContent = config.aiEnabled
-    ? 'AI fallback parser: on. Sentences the built-in parser cannot read are sent to Claude.'
-    : 'AI fallback parser: key not set. The built-in Hindi/Hinglish parser handles everything.';
+    ? 'AI fallback: on. Sentences the built-in parser can\'t read are sent to Claude.'
+    : 'AI fallback: key not set. The built-in Hindi/Hinglish parser handles every sentence.';
 }
 
 async function init() {
   await loadState();
   document.querySelectorAll('.tab').forEach((t) => { t.onclick = () => showTab(t.dataset.tab); });
   $('#mic').onclick = () => {
-    if (speechSynthesis?.speaking) { speechSynthesis.cancel(); setMic('idle'); }
+    if (window.speechSynthesis?.speaking) { speechSynthesis.cancel(); setMode('idle'); }
     listen();
   };
   $('#replay').onclick = () => dialog.lastReply && speak(dialog.lastReply);
@@ -401,16 +517,15 @@ async function init() {
     if (v) { $('#typed').value = ''; run(v); }
   };
   $('#download').onclick = downloadRecord;
-  if (!SR) showBanner('Speech recognition needs Chrome or Edge. You can still type or use the demo panel.');
-  setupDemo();
-  renderLedger();
+  if (!SR) showBanner('Speech recognition needs Chrome or Edge. You can still type, or tap a sentence under the mic.');
+  setupChips();
+  renderKhata();
   drawWave(true);
-  const r = dialog.greet();
-  $('#say-hi').textContent = r.hi;
-  $('#say-en').textContent = r.en;
+  setMode('idle');
+  addTurn({ who: 'payday', ...dialog.greet() });
 }
 
 init().catch((err) => {
   console.error(err);
-  showBanner('Could not reach the Payday server.');
+  showBanner('Payday can\'t reach its server. Start it with "docker compose up" or "npm start", then reload.');
 });

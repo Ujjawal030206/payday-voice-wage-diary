@@ -3,80 +3,117 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Payday · बोलकर हिसाब</title>
+  <title>Payday – बोलकर हिसाब</title>
   <meta name="description" content="Payday: a voice wage diary for daily-wage workers.">
-  <meta name="theme-color" content="#1f2a24">
+  <meta name="theme-color" content="#23272B">
   <link rel="icon" href="/icon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;600;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Anek+Devanagari:wdth,wght@75..125,400..800&family=Kalam:wght@400;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/styles.css">
 </head>
-<body>
-  <header class="top">
-    <div class="brand"><img src="/icon.svg" alt="" width="30" height="30"><span>Payday</span></div>
-    <nav class="tabs" role="tablist">
-      <button role="tab" class="tab active" data-tab="call" aria-selected="true">बोलिए · Speak</button>
-      <button role="tab" class="tab" data-tab="ledger" aria-selected="false">हिसाब · Ledger</button>
-    </nav>
+<body data-tab="call">
+  <header class="bar">
+    <a class="logo" href="/" aria-label="Payday home">
+      <img src="/icon.svg" alt="" width="34" height="34">
+      <span class="logo-word">Payday</span>
+      <span class="logo-hi">बोलकर हिसाब</span>
+    </a>
+    <div class="bar-right">
+      <div class="who">
+        <span class="who-name" id="worker-name">…</span>
+        <span class="who-place" id="worker-place"></span>
+      </div>
+      <div class="owed">
+        <span class="owed-label">आपका बाकी पैसा</span>
+        <span class="owed-sum" id="total-due">₹0</span>
+      </div>
+    </div>
   </header>
 
-  <div id="banner" class="banner" hidden></div>
+  <nav class="tabs" role="tablist" aria-label="Screens">
+    <button role="tab" class="tab" data-tab="call" aria-selected="true">बोलिए<small>Speak</small></button>
+    <button role="tab" class="tab" data-tab="khata" aria-selected="false">खाता<small>Ledger</small></button>
+  </nav>
 
-  <main>
-    <section id="call" class="panel">
-      <div class="bubble" aria-live="polite">
-        <p id="say-hi" class="say-hi">…</p>
-        <p id="say-en" class="say-en"></p>
-        <button id="replay" class="replay" title="Hear it again" aria-label="Hear it again">🔊</button>
+  <div id="banner" class="banner" role="status" hidden></div>
+
+  <main class="layout">
+    <!-- The call: what Payday and the worker say to each other -->
+    <section id="call" class="call" aria-label="Talk to Payday">
+      <div class="line">
+        <span class="line-dot" aria-hidden="true"></span>
+        <span id="status" class="line-status">Payday लाइन तैयार है</span>
+        <button id="replay" class="line-replay" type="button">फिर सुनें</button>
       </div>
 
-      <p id="heard" class="heard"></p>
+      <ol id="convo" class="convo" aria-live="polite"></ol>
+      <p id="heard" class="heard" hidden></p>
 
       <div id="keypad" class="keypad" hidden>
         <div id="kp-names" class="kp-names"></div>
         <output id="kp-value" class="kp-value"></output>
         <div class="kp-grid">
-          <button>1</button><button>2</button><button>3</button>
-          <button>4</button><button>5</button><button>6</button>
-          <button>7</button><button>8</button><button>9</button>
-          <button data-k="del" aria-label="delete">⌫</button><button>0</button><button data-k="ok" class="kp-ok">✓</button>
+          <button type="button">1</button><button type="button">2</button><button type="button">3</button>
+          <button type="button">4</button><button type="button">5</button><button type="button">6</button>
+          <button type="button">7</button><button type="button">8</button><button type="button">9</button>
+          <button type="button" data-k="del" aria-label="Delete last digit">⌫</button><button type="button">0</button>
+          <button type="button" data-k="ok" class="kp-ok" aria-label="Done">ठीक</button>
         </div>
-      </div>
-
-      <div class="mic-wrap">
-        <canvas id="wave" width="600" height="90" aria-hidden="true"></canvas>
-        <button id="mic" class="mic" aria-label="Tap and speak">
-          <svg viewBox="0 0 24 24" width="46" height="46" aria-hidden="true"><path fill="currentColor" d="M12 15a3.5 3.5 0 0 0 3.5-3.5v-6a3.5 3.5 0 1 0-7 0v6A3.5 3.5 0 0 0 12 15Zm6-3.5a1 1 0 1 0-2 0 4 4 0 0 1-8 0 1 1 0 1 0-2 0 6 6 0 0 0 5 5.91V20H8.5a1 1 0 1 0 0 2h7a1 1 0 1 0 0-2H13v-2.59a6 6 0 0 0 5-5.91Z"/></svg>
-        </button>
-        <p id="mic-hint" class="mic-hint">दबाइए और बोलिए · Tap and speak</p>
       </div>
 
       <div id="action" class="action" hidden></div>
 
+      <div class="mic-zone">
+        <canvas id="wave" width="640" height="80" aria-hidden="true"></canvas>
+        <button id="mic" class="mic" type="button" aria-label="Tap and speak">
+          <svg viewBox="0 0 24 24" width="44" height="44" aria-hidden="true"><path fill="currentColor" d="M12 15a3.5 3.5 0 0 0 3.5-3.5v-6a3.5 3.5 0 1 0-7 0v6A3.5 3.5 0 0 0 12 15Zm6-3.5a1 1 0 1 0-2 0 4 4 0 0 1-8 0 1 1 0 1 0-2 0 6 6 0 0 0 5 5.91V20H8.5a1 1 0 1 0 0 2h7a1 1 0 1 0 0-2H13v-2.59a6 6 0 0 0 5-5.91Z"/></svg>
+        </button>
+        <p id="mic-hint" class="mic-hint">दबाइए और बोलिए</p>
+      </div>
+
+      <div class="try">
+        <p class="try-title">ऐसे बोलकर देखिए</p>
+        <div id="try-chips" class="try-chips"></div>
+      </div>
+
       <form id="typebox" class="typebox" autocomplete="off">
-        <input id="typed" placeholder="या लिखिए… / or type what you'd say" aria-label="Type instead of speaking">
+        <label for="typed" class="sr-only">Type instead of speaking</label>
+        <input id="typed" placeholder="बोल नहीं सकते? यहाँ लिखिए">
         <button type="submit">भेजें</button>
       </form>
 
-      <details class="demo">
-        <summary>Demo panel (for judges)</summary>
-        <div class="demo-row">
-          <button data-demo="reminder">⏰ Simulate 9 pm call</button>
-          <button data-demo="noise">📢 Simulate noisy audio</button>
-          <button data-demo="silence">🤫 Simulate silence</button>
-          <button data-demo="reset">↺ Reset demo data</button>
+      <details class="judge">
+        <summary>Demo tools for judges</summary>
+        <div class="judge-row">
+          <button type="button" data-demo="reminder">Play the 9 pm reminder call</button>
+          <button type="button" data-demo="noise">Send noisy audio</button>
+          <button type="button" data-demo="silence">Stay silent</button>
+          <button type="button" data-demo="reset">Reset demo data</button>
         </div>
-        <p class="demo-note">Tap a sentence to send it as if it was spoken:</p>
-        <div id="phrases" class="phrases"></div>
-        <p id="ai-status" class="demo-note"></p>
+        <p class="judge-note">Every sentence below is sent exactly as if it was spoken:</p>
+        <div id="phrases" class="judge-row"></div>
+        <p id="ai-status" class="judge-note"></p>
       </details>
     </section>
 
-    <section id="ledger" class="panel" hidden>
-      <div id="bocw" class="bocw"></div>
-      <div id="cards" class="cards"></div>
-      <button id="download" class="download">⬇ मेरा पूरा रिकॉर्ड · Download my record</button>
+    <!-- The khata: the worker's notebook -->
+    <section id="khata" class="khata" aria-label="Ledger">
+      <div class="page">
+        <div class="page-head">
+          <h2 class="hand page-title" id="khata-title">मेरा खाता</h2>
+          <p class="page-date hand" id="khata-date"></p>
+        </div>
+
+        <div class="ledger-head" aria-hidden="true">
+          <span>ठेकेदार</span><span>दिन</span><span>बाकी</span>
+        </div>
+        <div id="cards" class="ledger"></div>
+
+        <div id="bocw" class="tally"></div>
+
+        <button id="download" class="download" type="button">पूरा हिसाब डाउनलोड करें<small>Download the full record</small></button>
+      </div>
     </section>
   </main>
 
