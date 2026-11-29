@@ -307,3 +307,8 @@ button { cursor: pointer; }
 }
 /* header content lines up with the panels below on wide screens */
 .bar { padding-inline: max(clamp(16px, 3vw, 32px), calc((100% - 1240px) / 2 + clamp(16px, 3vw, 32px))); }
+
+/* link to the product website */
+.about-link { white-space: nowrap; color: #cfd4d8; text-decoration: none; font-size: .95rem; padding: 6px 12px; border: 1px solid var(--rebar-3); border-radius: 999px; }
+.about-link:hover { border-color: var(--hivis); color: #fff; }
+@media (max-width: 560px) { .about-link { font-size: .82rem; padding: 4px 10px; } .bar-right { gap: 10px; } .bar { gap: 10px; } }

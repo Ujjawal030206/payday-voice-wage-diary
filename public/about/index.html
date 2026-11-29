@@ -1,0 +1,517 @@
+<!doctype html>
+<html lang="en" data-type="software" data-radius="soft" data-ground="sand" data-buttons="solid" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Payday: voice wage diary for daily-wage site workers</title>
+<meta name="description" content="Construction workers say one sentence in Hindi each evening and Payday keeps the record of days, rates, advances and what every contractor still owes.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Payday: voice wage diary for daily-wage site workers">
+<meta property="og:description" content="One sentence in Hindi each evening keeps the record of days, rates, advances and what every contractor owes.">
+<meta property="og:image" content="share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#eef0f3">
+<!-- <link rel="canonical" href="https://[the client's domain]/about/"> -->
+<meta name="site-kind" content="software">
+<meta name="page-type" content="software">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400..700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/system.css">
+<link rel="stylesheet" href="assets/ui/cards.css">
+<link rel="stylesheet" href="assets/motion/motion.css">
+<link rel="stylesheet" href="assets/backgrounds/backgrounds.css">
+<link rel="stylesheet" href="assets/layout/layout.css">
+<link rel="stylesheet" href="assets/icons/icon.css">
+<style>
+:root {
+  --p-bg: #eef0f3; --p-surface: #e2e5ea; --p-ink: #0b0c0e; --p-muted: #5d6470;
+  --p-accent: #1f2de6; --p-accent-ink: #ffffff; --p-action: #1f2de6; --p-action-ink: #ffffff;
+  --p-inv-bg: #0b0c0e; --p-inv-surface: #17181a; --p-inv-ink: #eef0f3; --p-inv-muted: #8e8f92;
+  --p-inv-accent: #eef0f3; --p-inv-accent-ink: #0b0c0e; --p-inv-action: #eef0f3; --p-inv-action-ink: #0b0c0e;
+  --font-display: "Familjen Grotesk", system-ui, sans-serif;
+  --font-text: "Familjen Grotesk", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --display-weight: 400;
+  --display-tracking: -0.03em;
+  --display-tracking-xl: -0.04em;
+}
+</style>
+<link rel="stylesheet" href="assets/ui/base.css">
+<link rel="stylesheet" href="assets/ui/window/fragment.css">
+<link rel="stylesheet" href="assets/ui/chat/fragment.css">
+<link rel="stylesheet" href="assets/ui/voice/fragment.css">
+<link rel="stylesheet" href="assets/ui/checklist/fragment.css">
+<link rel="stylesheet" href="assets/ui/notify/fragment.css">
+<link rel="stylesheet" href="assets/diagrams/diagram.css">
+<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+<script src="assets/backgrounds/backgrounds.js"></script>
+<script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
+<link rel="modulepreload" href="assets/moments/moments.js">
+<link rel="modulepreload" href="assets/moments/lib.js">
+<link rel="modulepreload" href="assets/moments/liquid-type/moment.js">
+<!-- page CSS: only what sits inside a visual, the app-frame recipe and one --p-h per card group -->
+<style>
+  /* the hero window: Payday's own conversation, drawn as the client's screen (from hero-centred) */
+  .hero__window { background:
+    radial-gradient(120% 60% at 70% 118%, #6f7f3a 0 40%, transparent 41%),
+    radial-gradient(90% 50% at 10% 108%, #57703f 0 42%, transparent 43%),
+    radial-gradient(80% 40% at 60% 92%, #9fb2c4 0 40%, transparent 41%),
+    linear-gradient(#5f93cc, #a9c7e4 70%, #c8d6dd); }
+  .d-win { background: #17191c; color: #eceef0; border-radius: 12px; overflow: hidden; font: 400 14px/1.4 var(--font-text);
+    box-shadow: 0 0 0 1px rgb(255 255 255 / .08), 0 30px 70px -30px rgb(0 0 0 / .8); text-align: left; }
+  .d-win__bar { display: flex; align-items: center; gap: 10px; height: 40px; padding: 0 14px; border-bottom: 1px solid rgb(255 255 255 / .07); font-size: 13px; color: #9aa0a6; }
+  .d-win__bar b { color: #eceef0; font-weight: 500; } .d-win__bar .sp { flex: 1; }
+  .d-win__dots { display: flex; gap: 6px; } .d-win__dots i { width: 10px; height: 10px; border-radius: 50%; background: #3a3e43; }
+  .d-win__body { display: grid; grid-template-columns: 250px 1fr; min-height: 420px; }
+  .inbox { border-right: 1px solid rgb(255 255 255 / .07); padding: 10px; display: grid; align-content: start; gap: 2px; }
+  .inbox .q { height: 34px; margin-bottom: 6px; border-radius: 9px; background: rgb(255 255 255 / .06); display: flex; align-items: center; padding: 0 10px; color: #7d8389; font-size: 13px; }
+  .inbox .t { display: grid; grid-template-columns: 30px 1fr auto; gap: 1px 10px; padding: 9px 8px; border-radius: 9px; font-size: 13px; }
+  .inbox .t.is-on { background: rgb(255 255 255 / .07); }
+  .inbox .t i { grid-row: 1 / span 2; width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; font: 600 13px/1 var(--font-text); font-style: normal; color: #0c0d0f; }
+  .inbox .t b { font-weight: 500; color: #eceef0; } .inbox .t time { color: #c9cdd1; font-size: 13px; font-variant-numeric: tabular-nums; }
+  .inbox .t span { grid-column: 2 / -1; color: #8d9399; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .convo { display: grid; min-width: 0; align-content: start; }
+  .d-chat { display: grid; gap: 8px; align-content: start; padding: 14px 18px; font-size: 14px; }
+  .d-msg { max-width: 78%; padding: 10px 14px; border-radius: 16px; line-height: 1.45; }
+  .d-msg--me { justify-self: end; background: #f2f2f0; color: #121314; border-bottom-right-radius: 6px; }
+  .d-msg--me small { display: none; }
+  .d-msg--bot { max-width: 86%; background: #22262b; color: #e9ecee; border-bottom-left-radius: 6px; }
+  .d-msg--bot small { display: inline; margin: 0 0 0 8px; font-size: 13px; opacity: .6; white-space: nowrap; }
+  .d-tool { display: flex; align-items: center; gap: 8px; font-size: 13px; color: #9aa0a6; }
+  .d-tool::before { content: ""; width: 14px; height: 14px; border-radius: 50%; border: 2px solid currentColor; border-right-color: transparent; }
+  .acts { display: flex; gap: 8px; } .acts span { height: 30px; padding: 0 12px; border-radius: 99px; display: inline-flex; align-items: center; font-size: 13px; font-weight: 500; background: #f2f2f0; color: #0c0d0f; }
+  .acts span + span { background: rgb(255 255 255 / .08); color: #e9ecee; }
+  @media (max-width: 639px) {
+    .d-win__body { grid-template-columns: 1fr; } .inbox { display: none; } .d-win__bar .sp ~ span { display: none; }
+    .d-chat { font-size: 13px; padding: 12px 14px; } .d-msg--bot small, .d-tool, .acts { display: none; }
+  }
+  @media (max-width: 639px) { .hero__c .pill .muted { display: none; } }
+  /* body text reads in ink at 7:1 on this ground */
+  .hero--centred .hero__lead { color: var(--p-ink); }
+  /* the statement moment's headline, set large enough to carry its screen */
+  #promise .mo-lt__type { font-size: clamp(80px, 13vw, 168px); line-height: 1; }
+  @media (min-width: 640px) and (max-width: 1023px) { #promise .mo-lt__type { font-size: 17vw; } }
+  /* the hero window's pause control keeps a visible ring on the painted ground */
+  .hero__window .ui-pause:focus-visible { outline: 3px solid #0b0c0e; outline-offset: 2px; box-shadow: 0 0 0 6px #ffffff; }
+  #fallbacks .panel { --p-h: 336px; }
+  @media (min-width: 1024px) and (max-width: 1279px) { #fallbacks .panel { --p-h: 320px; } }
+  @media (max-width: 639px) { #fallbacks .panel { --p-h: 180px; } }
+  /* tablet and phone: the welfare diagram frame shorter, the questions' side card and the facts list left out so each stays one screen */
+  @media (max-width: 1023px) { #faq .panel { display: none; } }
+  @media (max-width: 639px) { #faq .faq__item--wide, #faq .span-5 > p { display: none; } }
+  /* the tools Payday runs on, as their real icons */
+  #faq .tools { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--s-3) var(--s-6); }
+  #faq .tools li { display: flex; align-items: center; gap: var(--s-3); font-size: var(--t-body); }
+  @media (min-width: 1024px) { #welfare .frame--split { --ratio: 100%; } }
+  @media (min-width: 640px) and (max-width: 1023px) { #welfare .frame--split { --ratio: 56%; } }
+  @media (max-width: 639px) { #welfare .facts { display: none; } }
+  .app.ui { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); margin-top: var(--s-7); background: var(--u-bg); border: 1px solid var(--u-border); border-radius: var(--u-r); box-shadow: var(--u-shadow); }
+  .app > .app__pane { position: relative; min-width: 0; min-height: 0; overflow: hidden; }
+  .app > .app__pane + .app__pane { border-left: 1px solid var(--u-line); }
+  .app > .app__pane > .ui-panel { width: 100%; border: 0; border-radius: 0; box-shadow: none; }
+  .app > .app__pane::after { content: ""; position: absolute; inset: auto 0 0 0; height: 64px; background: linear-gradient(transparent, var(--u-bg)); pointer-events: none; }
+  @media (min-width: 1024px) and (max-width: 1279px) { .app.ui { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); } }
+  @media (max-width: 1023px) {
+    .app.ui { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); }
+    .app > .app__pane--list { max-height: 252px; }
+    .app > .app__pane--list::after { display: none; }
+    .app .ui-win__side { display: none; }
+    .app .ui-win__body { grid-template-columns: minmax(0, 1fr); }
+    .app > .app__pane + .app__pane { border-left: 0; border-top: 1px solid var(--u-line); }
+  }
+  @media (max-width: 639px) {
+    .app.ui { grid-template-rows: minmax(0, 1fr); }
+    .app > .app__pane--list { display: none; }
+    .app > .app__pane + .app__pane { border-top: 0; }
+  }
+</style>
+</head>
+<body>
+<!-- type: software
+     deal: hero centred, nav nav-mega, close close-type, footer footer-columns, rhythm dark-band, buttons solid,
+           mark wordmark (the client's own logo, /icon.svg, replaces it), grounds: lit ground sand,
+           palette cool-grey-cobalt, type familjen, radius soft
+     effect: painterly-landscape in the hero window (the page's one effect)
+     moments: liquid-type in #promise (its own statement section) -->
+
+<header class="nav">
+  <div class="wrap nav__bar">
+    <a class="skip-link" href="#top">Skip to content</a>
+    <a class="nav__logo" href="#top"><img src="favicon.svg" alt="" width="28" height="28">Payday</a>
+    <nav class="nav__links" aria-label="Main">
+      <div class="nav__item">
+        <a class="nav__link" href="#ledger">Ledger <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <div class="nav__menu">
+          <div class="wrap grid">
+            <div class="menu-col span-3">
+              <p class="t-label">Ledger</p>
+              <a href="#ledger">Contractors<span>Who owes how much</span></a>
+              <a href="#ledger">Daily entries<span>Rate, advance and site</span></a>
+              <a href="#welfare">Welfare count<span>Days toward the 90</span></a>
+            </div>
+            <div class="menu-col span-3">
+              <p class="t-label">Speech</p>
+              <a href="#fallbacks">Read-back<span>Nothing saved before haan</span></a>
+              <a href="#fallbacks">Number pad<span>When the site is too loud</span></a>
+            </div>
+            <a class="menu-card span-3 start-10" href="#welfare">
+              <div class="panel"><div class="stage stage--fade-br"><div class="at-corner" style="--ax:24px;--ay:24px">
+                <div class="ui ui-notify" data-ui="notify" data-ui-still>
+                  <ul class="ui-notify__list" data-notify-list>
+                    <li class="ui-note"><span class="ui-note__ico"><svg class="ui-icon" viewBox="0 0 16 16"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg></span><span class="ui-note__text"><span class="ui-note__title">75 of 90 days logged<time>today</time></span><span class="ui-note__body">15 more for the welfare board</span></span></li>
+                  </ul>
+                </div>
+              </div></div></div>
+              <span class="t-card">Welfare-board count</span>
+              <span class="t-small muted">Days worked in 12 months</span>
+            </a>
+          </div>
+        </div>
+      </div>
+      <div class="nav__item"><a class="nav__link" href="#fallbacks">Speech</a></div>
+      <div class="nav__item"><a class="nav__link" href="#welfare">Welfare</a></div>
+      <div class="nav__item"><a class="nav__link" href="#faq">Questions</a></div>
+    </nav>
+    <div class="nav__actions">
+      <a class="btn btn--primary" href="/">Open the app</a>
+    </div>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu">
+      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero hero--centred" data-enter aria-labelledby="hero-h">
+    <div class="wrap"><div class="hero-text">
+      <div class="hero__c">
+        <a class="pill" href="#fallbacks"><span>Speaks Hindi and English</span><span class="muted">See how it listens</span></a>
+        <h1 id="hero-h">Voice wage diary for site workers</h1>
+        <p class="hero__lead">Say the day's work in one 15-second sentence each evening. Payday reads it back, saves the rate and the advance, and tells you what each contractor still owes.</p>
+        <div class="btn-row"><a class="btn btn--primary" href="/">Open the app</a><a class="btn btn--secondary" href="#ledger">See the ledger</a></div>
+      </div>
+      <div class="hero__window" data-fx="painterly-landscape" data-fx-seed="11" role="img" aria-label="Payday answering how much Sharma ji still owes: 11 days at 700 rupees, minus 1,200 advance, 6,500 rupees due">
+        <div class="ly-piece d-win d-win--dark" aria-hidden="true">
+          <div class="d-win__bar"><span class="d-win__dots"><i></i><i></i><i></i></span><span><b>Ramu's ledger</b> · Sector 62</span><span class="sp"></span><span>3 contractors</span></div>
+          <div class="d-win__body">
+            <div class="inbox">
+              <div class="q">Contractors</div>
+              <div class="t is-on"><i style="background:#f3c98b">SH</i><b>Sharma ji</b><time>₹6,500</time><span>11 days at ₹700, advance ₹1,200</span></div>
+              <div class="t"><i style="background:#9fd3b5">YA</i><b>Yadav ji</b><time>₹2,600</time><span>4 days at ₹650, no advance</span></div>
+              <div class="t"><i style="background:#a9c4f0">VE</i><b>Verma ji</b><time>₹0</time><span>60 days, paid in full</span></div>
+            </div>
+            <div class="convo">
+              <div class="d-chat" data-ly-steps="900">
+                <div class="d-msg d-msg--me" lang="hi">शर्मा जी का कितना बाकी है?<small>8:12 pm, spoken</small></div>
+                <div class="d-tool" data-step>Adding 11 days at ₹700 and taking off the advance</div>
+                <div class="d-msg d-msg--bot" data-step><span lang="hi">शर्मा जी: 11 दिन, 7,700 रुपये। 1,200 एडवांस कटा। 6,500 रुपये बाकी।</span><small>Read aloud in Hindi</small></div>
+                <div class="acts" data-step><span>Send on WhatsApp</span><span>Log today</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div></div>
+  </section>
+
+  <section class="section" id="ledger" aria-labelledby="ledger-h">
+    <div class="wrap">
+      <div class="grid">
+        <h2 class="span-5" id="ledger-h">Every contractor's wages in one diary</h2>
+        <div class="span-6 start-7 stack-4">
+          <p class="t-lead">The worker speaks, Payday reads the entry back, and on "haan" it lands in that contractor's list with the date, the site, the rate and any advance.</p>
+          <a class="link" href="#faq">Read the questions</a>
+        </div>
+      </div>
+      <div class="ui app fill" role="img" aria-label="Payday's ledger: a list of saved days beside the conversation where the worker logs a full day for Sharma ji at 700 rupees with a 200 rupee advance" data-ui-pause-host>
+        <div class="app__pane app__pane--list">
+          <div class="ui ui-panel ui-win" data-ui="window" data-ui-still data-open="Said" data-work="Reading back" data-done="Saved">
+            <div class="ui-win__bar">
+              <span class="ui-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span class="ui-win__crumb"><svg class="ui-icon" viewBox="0 0 16 16"><path d="M3.5 2.5h9v11h-9z"/><path d="M6 5.5h4M6 8h4M6 10.5h2.5"/></svg>Payday <i>/</i> <b>Entries</b></span>
+              <span class="ui-spacer"></span>
+              <span class="ui-win__search" aria-hidden="true"><svg class="ui-icon" viewBox="0 0 16 16"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3 3"/></svg><span class="ui-win__ph">Search</span><span class="ui-kbd">/</span></span>
+            </div>
+            <div class="ui-win__body">
+              <nav class="ui-win__side" aria-hidden="true">
+                <span class="ui-win__nav is-on"><svg class="ui-icon" viewBox="0 0 16 16"><path d="M3.5 2.5h9v11h-9z"/><path d="M6 5.5h4M6 8h4"/></svg>All days<em>76</em></span>
+                <span class="ui-win__nav"><svg class="ui-icon" viewBox="0 0 16 16"><circle cx="8" cy="8" r="5.5"/><path d="M8 5v3l2 1.5"/></svg>Owed<em>2</em></span>
+                <span class="ui-win__nav"><svg class="ui-icon" viewBox="0 0 16 16"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg>Settled<em>1</em></span>
+                <span class="ui-win__label">Sites</span>
+                <span class="ui-win__nav"><span class="ui-win__hash">#</span>Sector 62</span>
+                <span class="ui-win__nav"><span class="ui-win__hash">#</span>Noida Phase 2</span>
+              </nav>
+              <div class="ui-win__main">
+                <div class="ui-win__cols" aria-hidden="true"><span>Contractor</span><span>Day</span><span>Status</span><span>Date</span></div>
+                <ul class="ui-win__rows">
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="1">SH</span><span class="ui-win__who">Sharma ji</span><span class="ui-win__sub">Full day · ₹700 · advance ₹200</span><span class="ui-win__st" data-st>Said</span><span class="ui-win__age">today</span></li>
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="1">SH</span><span class="ui-win__who">Sharma ji</span><span class="ui-win__sub">Full day · ₹700 · Sector 62</span><span class="ui-win__st is-done" data-st>Saved</span><span class="ui-win__age">28 Nov</span></li>
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="1">SH</span><span class="ui-win__who">Sharma ji</span><span class="ui-win__sub">Full day · ₹700 · Sector 62</span><span class="ui-win__st is-done" data-st>Saved</span><span class="ui-win__age">27 Nov</span></li>
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="1">SH</span><span class="ui-win__who">Sharma ji</span><span class="ui-win__sub">Full day · ₹700 · advance ₹700</span><span class="ui-win__st is-done" data-st>Saved</span><span class="ui-win__age">25 Nov</span></li>
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="3">YA</span><span class="ui-win__who">Yadav ji</span><span class="ui-win__sub">Full day · ₹650 · Noida Phase 2</span><span class="ui-win__st is-you" data-st>Below minimum</span><span class="ui-win__age">31 Oct</span></li>
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="3">YA</span><span class="ui-win__who">Yadav ji</span><span class="ui-win__sub">Full day · ₹650 · Noida Phase 2</span><span class="ui-win__st is-done" data-st>Saved</span><span class="ui-win__age">30 Oct</span></li>
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="4">VE</span><span class="ui-win__who">Verma ji</span><span class="ui-win__sub">Paid ₹36,000 for 60 days</span><span class="ui-win__st is-done" data-st>Settled</span><span class="ui-win__age">1 Oct</span></li>
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="4">VE</span><span class="ui-win__who">Verma ji</span><span class="ui-win__sub">Full day · ₹600 · Gurugram</span><span class="ui-win__st is-done" data-st>Saved</span><span class="ui-win__age">29 Sep</span></li>
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="4">VE</span><span class="ui-win__who">Verma ji</span><span class="ui-win__sub">Full day · ₹600 · Gurugram</span><span class="ui-win__st is-done" data-st>Saved</span><span class="ui-win__age">27 Sep</span></li>
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="4">VE</span><span class="ui-win__who">Verma ji</span><span class="ui-win__sub">Full day · ₹600 · Gurugram</span><span class="ui-win__st is-done" data-st>Saved</span><span class="ui-win__age">26 Sep</span></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="app__pane app__pane--open" data-ui-loop>
+          <div class="ui ui-panel ui-chat" data-ui="chat">
+            <div class="ui-head">
+              <span class="ui-agent" aria-hidden="true"></span>
+              <div class="ui-title">Payday</div>
+              <span class="ui-chat__online">Listening</span>
+              <span class="ui-spacer"></span>
+            </div>
+            <div class="ui-chat__body">
+              <div class="ui-chat__day">Today, 8:04 pm</div>
+              <div class="ui-msg ui-msg--me" data-chat-q>
+                <span class="ui-msg__text" lang="hi">आज शर्मा ठेकेदार के यहाँ सेक्टर 62 में पूरा दिन काम किया, 700 तय हुआ, 200 एडवांस लिया</span>
+              </div>
+              <div class="ui-msg ui-msg--bot" data-chat-a>
+                <span class="ui-agent ui-msg__av" aria-hidden="true"></span>
+                <span class="ui-msg__col">
+                  <span class="ui-chat__answer"><span lang="hi">शर्मा जी, Sector 62, आज, पूरा दिन, <b>700 रुपये, 200 एडवांस</b>। सही है?</span></span>
+                  <span class="ui-chat__srcs">
+                    <span class="ui-chat__src"><svg class="ui-icon" viewBox="0 0 16 16"><path d="M3.5 2.5h9v11h-9z"/><path d="M6 5.5h4M6 8h4"/></svg>Sharma ji's ledger</span>
+                    <span class="ui-chat__src"><svg class="ui-icon" viewBox="0 0 16 16"><circle cx="8" cy="8" r="5.5"/><path d="M8 5v3l2 1.5"/></svg>Rate checked, ₹200 to ₹2,000</span>
+                  </span>
+                </span>
+              </div>
+              <div class="ui-msg ui-msg--me">
+                <span class="ui-msg__text" lang="hi">हाँ</span>
+              </div>
+              <div class="ui-msg ui-msg--bot">
+                <span class="ui-agent ui-msg__av" aria-hidden="true"></span>
+                <span class="ui-msg__col"><span class="ui-chat__answer" lang="hi">लिख लिया। शर्मा जी का अब तक 7,000 रुपये बाकी है।</span></span>
+              </div>
+              <div class="ui-msg ui-msg--me">
+                <span class="ui-msg__text" lang="hi">यादव जी का कितना बाकी?</span>
+              </div>
+              <div class="ui-msg ui-msg--bot">
+                <span class="ui-agent ui-msg__av" aria-hidden="true"></span>
+                <span class="ui-msg__col"><span class="ui-chat__answer" lang="hi">यादव जी: 4 दिन, 2,600 रुपये। सब बाकी है।</span></span>
+              </div>
+            </div>
+            <div class="ui-chat__input">
+              <span class="ui-chat__ph" lang="hi">बोलिए…</span>
+              <span class="ui-chat__send" aria-hidden="true"><svg viewBox="0 0 16 16" width="14" height="14"><path d="M8 13V3.5M3.8 7.5 8 3.3l4.2 4.2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section g2" id="fallbacks" aria-labelledby="fallbacks-h">
+    <div class="wrap">
+      <div class="group">
+        <div class="section-head">
+          <h2 id="fallbacks-h">Voice input built for loud sites. <span class="muted">Four ways Payday copes when speech goes wrong.</span></h2>
+        </div>
+        <div class="grid">
+          <article class="card card--row card--open span-6">
+            <h3>Reads every wage entry back</h3>
+            <p>Nothing is saved until the worker hears the entry and says haan. "Nahi, 750 tha" fixes the rate on the spot.</p>
+            <div class="panel" data-fx="grain-gradient" data-fx-seed="21" data-fx-params='{"drift":0}'>
+              <div class="stage stage--fade-b"><div class="at-rise to-edge fit" style="--fit-max:400px;--ax:max(24px, 50% - 200px);--ay:56px;--ay-sm:56px" data-ui-loop>
+                <div class="ui ui-panel ui-chat" data-ui="chat">
+                  <div class="ui-head"><span class="ui-agent" aria-hidden="true"></span><div class="ui-title">Payday</div><span class="ui-chat__online">Listening</span><span class="ui-spacer"></span></div>
+                  <div class="ui-chat__body">
+                    <div class="ui-chat__day">Today, 8:04 pm</div>
+                    <div class="ui-msg ui-msg--me" data-chat-q><span class="ui-msg__text">aaj Sharma ji ke yahan poora din, 700, 200 advance</span></div>
+                    <div class="ui-msg ui-msg--bot" data-chat-a>
+                      <span class="ui-agent ui-msg__av" aria-hidden="true"></span>
+                      <span class="ui-msg__col">
+                        <span class="ui-chat__answer"><span lang="hi">शर्मा जी, आज, पूरा दिन, <b>700 रुपये, 200 एडवांस</b>। सही है?</span></span>
+                        <span class="ui-chat__srcs"><span class="ui-chat__src"><svg class="ui-icon" viewBox="0 0 16 16"><path d="M3.5 2.5h9v11h-9z"/><path d="M6 5.5h4M6 8h4"/></svg>Waits for haan</span></span>
+                      </span>
+                    </div>
+                  </div>
+                  <div class="ui-chat__input"><span class="ui-chat__ph" lang="hi">बोलिए…</span><span class="ui-chat__send" aria-hidden="true"><svg viewBox="0 0 16 16" width="14" height="14"><path d="M8 13V3.5M3.8 7.5 8 3.3l4.2 4.2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+                </div>
+              </div></div>
+            </div>
+          </article>
+          <article class="card card--row card--open span-6">
+            <h3>Checks wage rates that sound wrong</h3>
+            <p>A daily rate under ₹200 or over ₹2,000 gets one more question before it is written down.</p>
+            <div class="panel" data-fx="grain-gradient" data-fx-seed="22" data-fx-params='{"drift":0}'>
+              <div class="stage stage--fade-b"><div class="at-rise to-edge fit" style="--fit-max:264px;--ax:max(24px, 50% - 132px);--ay:32px;--ay-sm:24px">
+                <div class="ui ui-panel ui-voice" data-ui="voice" data-ui-opts='{"orb":false}'>
+                  <div class="ui-voice__top">
+                    <span class="ui-chip ui-chip--ink">Checking a rate</span>
+                    <span class="ui-spacer"></span>
+                    <span class="ui-voice__time" data-voice-time>00:06</span>
+                  </div>
+                  <div class="ui-voice__orb" data-voice-orb></div>
+                  <div class="ui-voice__who"><span class="ui-voice__name">Payday</span><span class="ui-voice__with">with Ramu</span></div>
+                  <div class="ui-voice__cap" data-voice-cap>7,000 rupees for one day? Or 700?</div>
+                  <div class="ui-voice__bar">
+                    <span class="ui-voice__btn" aria-hidden="true"><svg class="ui-icon" viewBox="0 0 16 16"><rect x="6" y="2" width="4" height="8" rx="2"/><path d="M3.5 8a4.5 4.5 0 0 0 9 0M8 12.5V14"/></svg></span>
+                    <span class="ui-voice__wave" aria-hidden="true"><i style="--h:4"></i><i style="--h:7"></i><i style="--h:12"></i><i style="--h:9"></i><i style="--h:16"></i><i style="--h:11"></i><i style="--h:20"></i><i style="--h:14"></i><i style="--h:8"></i><i style="--h:17"></i><i style="--h:12"></i><i style="--h:6"></i><i style="--h:10"></i><i style="--h:18"></i><i style="--h:13"></i><i style="--h:7"></i><i style="--h:15"></i><i style="--h:9"></i><i style="--h:5"></i><i style="--h:11"></i><i style="--h:7"></i><i style="--h:4"></i></span>
+                    <span class="ui-voice__btn ui-voice__end" aria-hidden="true"><svg class="ui-icon" viewBox="0 0 16 16"><path d="M2.2 9.6c3.4-2.6 8.2-2.6 11.6 0l-1.1 1.9-2.5-.9V8.9a7.5 7.5 0 0 0-4.4 0v1.7l-2.5.9z"/></svg></span>
+                  </div>
+                </div>
+              </div></div>
+            </div>
+          </article>
+        </div>
+      </div>
+      <div class="grid">
+        <article class="card card--row card--open span-6">
+          <h3>Asks 1 question at a time</h3>
+          <p>After two misheard tries Payday asks for the contractor, then the rate, then the advance. A third opens a number pad.</p>
+          <div class="panel" data-fx="grain-gradient" data-fx-seed="23" data-fx-params='{"drift":0}'>
+            <div class="stage stage--fade-b"><div class="at-rise fit" style="--fit-max:340px;--ax:max(24px, 50% - 170px);--ay:40px;--ay-sm:24px">
+              <div class="ui ui-panel ui-checks" data-ui="checklist">
+                <div class="ui-checks__head">
+                  <div class="ui-title">Step by step</div>
+                  <span class="ui-spacer"></span>
+                  <div class="ui-meta" data-checks-count>2 of 5</div>
+                </div>
+                <div class="ui-checks__bar"><i data-checks-bar style="--k:0.4"></i></div>
+                <ul class="ui-checks__list">
+                  <li class="ui-check is-done"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">Contractor: Sharma ji</span></li>
+                  <li class="ui-check is-done"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">Rate: ₹700 a day</span></li>
+                  <li class="ui-check"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">Advance: ₹200</span></li>
+                  <li class="ui-check"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">Day: today, full day</span></li>
+                  <li class="ui-check"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">Read back and save</span></li>
+                </ul>
+              </div>
+            </div></div>
+          </div>
+        </article>
+        <article class="card card--row card--open span-6">
+          <h3>Matches contractor names by voice</h3>
+          <p>Sharma, Sarma and शर्मा are one contractor. Bhojpuri words like kailin and kaal are understood too.</p>
+          <div class="panel" data-fx="grain-gradient" data-fx-seed="24" data-fx-params='{"drift":0}'>
+            <div class="stage stage--fade-b"><div class="at-rise fit" style="--fit-max:380px;--ax:32px;--ay:calc(100% - 180px);--ay-sm:calc(100% - 180px)">
+              <div class="ui ui-notify" data-ui="notify">
+                <ul class="ui-notify__list" data-notify-list>
+                  <li class="ui-note"><span class="ui-agent ui-note__av" aria-hidden="true"></span><span class="ui-note__text"><span class="ui-note__title">Heard "Sarma ji"<time>now</time></span><span class="ui-note__body">Matched to Sharma ji, ₹6,500 due</span></span></li>
+                  <li class="ui-note"><span class="ui-avatar ui-note__av" data-tone="3">YA</span><span class="ui-note__text"><span class="ui-note__title">Half day logged<time>2m</time></span><span class="ui-note__body">"kaal half day kailin, saat sau"</span></span></li>
+                  <li class="ui-note"><span class="ui-note__ico"><svg class="ui-icon" viewBox="0 0 16 16"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg></span><span class="ui-note__text"><span class="ui-note__title">Reply switched to English<time>9m</time></span><span class="ui-note__body">"How much does Yadav owe me?"</span></span></li>
+                </ul>
+              </div>
+            </div></div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section statement" id="promise" aria-labelledby="promise-h">
+    <div class="wrap">
+      <div data-moment="liquid-type" class="section-head" style="max-width:none">
+        <h2 class="mo-lt__type" id="promise-h">Wages for every day worked</h2>
+        <p class="t-lead">Rates and advances are agreed out loud on site. Payday keeps each one in the worker's own voice, dated, so pay day starts from a record instead of memory.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section ground-inverse" id="welfare" aria-labelledby="welfare-h">
+    <div class="wrap">
+      <div class="grid">
+        <div class="span-5 stack-6">
+          <h2 id="welfare-h">One sentence updates Payday's record</h2>
+          <p class="t-lead">Each saved day moves the contractor's balance, counts toward the 90 days of building work a year that a state welfare board asks for, and can go to the contractor as a WhatsApp summary.</p>
+          <ul class="facts stack-3">
+            <li>Days counted from the last 12 months</li>
+            <li>Summary sent only when the worker asks</li>
+            <li>Rates under the minimum wage are flagged</li>
+          </ul>
+          <a class="link" href="#faq">Read who sees the ledger</a>
+        </div>
+        <div class="frame frame--split span-6 start-7">
+          <div class="dg" data-diagram data-dg-still><script type="application/json">{
+            "layout": "lanes", "size": "card",
+            "alt": "One spoken sentence goes to Payday, which saves the day, updates the contractor's balance, adds a day to the welfare-board count and prepares a WhatsApp summary.",
+            "input": { "label": "One sentence", "icon": "ui:message-square", "meta": "15 s" },
+            "core": { "label": "Payday", "icon": "ui:receipt" },
+            "lanes": [
+              { "label": "Balance", "icon": "ui:banknote", "done": true, "sub": "₹7,000 due" },
+              { "label": "Welfare days", "icon": "ui:landmark", "done": true, "sub": "76 of 90" },
+              { "label": "WhatsApp", "icon": "whatsapp", "done": true, "sub": "On request" }
+            ]
+          }</script></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="faq" aria-labelledby="faq-h">
+    <div class="wrap">
+      <div class="grid grid--top">
+        <div class="span-5 stack-4">
+          <h2 id="faq-h">Questions</h2>
+          <p class="muted">What workers, NGOs and site supervisors ask first.</p>
+          <a class="link" href="mailto:hello@payday.example">Email the team</a>
+          <ul class="tools" aria-label="Works with">
+            <li><img data-icon="chrome" src="assets/icons/chrome.svg" alt="" width="28" height="28">Runs in Chrome</li>
+            <li><img data-icon="whatsapp" src="assets/icons/whatsapp.svg" alt="" width="28" height="28">Summaries on WhatsApp</li>
+          </ul>
+          <div class="panel" style="--p-h: 236px" data-fx="grain-gradient" data-fx-seed="25" data-fx-params='{"drift":0}'>
+            <div class="stage stage--fade-b"><div class="at-rise fit" style="--fit-max:380px;--ax:24px;--ay:32px;--ay-sm:24px">
+              <div class="ui ui-notify" data-ui="notify" data-ui-still>
+                <ul class="ui-notify__list" data-notify-list>
+                  <li class="ui-note"><img class="ui-note__av" data-icon="whatsapp" src="assets/icons/whatsapp.svg" alt="" width="32" height="32"><span class="ui-note__text"><span class="ui-note__title">Summary sent to Sharma ji<time>now</time></span><span class="ui-note__body">12 days, ₹1,400 advance, ₹7,000 due</span></span></li>
+                  <li class="ui-note"><span class="ui-note__ico"><svg class="ui-icon" viewBox="0 0 16 16"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg></span><span class="ui-note__text"><span class="ui-note__title">Number checked<time>1m</time></span><span class="ui-note__body">98 76 54 32 10, read back in pairs</span></span></li>
+                </ul>
+              </div>
+            </div></div>
+          </div>
+        </div>
+        <div class="faq span-6 start-7">
+          <div class="faq__item"><h3>Which languages does Payday understand?</h3><p>Hindi in Devanagari or Roman script, English, and common Bhojpuri words, mixed in one sentence.</p></div>
+          <div class="faq__item"><h3>Does Payday work on a keypad phone?</h3><p>Not yet. It runs in Chrome or Edge today; a toll-free voice line for keypad phones comes next.</p></div>
+          <div class="faq__item"><h3>What if Payday mishears a number?</h3><p>It reads every number back and saves nothing until you say haan. Say nahi and the right number to fix it.</p></div>
+          <div class="faq__item faq__item--wide"><h3>Who sees a worker's wage diary?</h3><p>Only the worker. A contractor gets a summary only when the worker asks Payday to send one.</p></div>
+          <div class="faq__item"><h3>What does Payday cost a worker?</h3><p>Nothing. Labour NGOs, unions and CSR partners pay to run it for the workers they support.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer closing" id="contact" aria-labelledby="close-h">
+  <div class="wrap">
+    <div class="closing__cta close--type">
+      <div class="section-head">
+        <h2 id="close-h">Log a day's work in your browser</h2>
+        <p class="t-small muted">Works in Chrome or Edge. No sign-up and no API key.</p>
+      </div>
+      <a class="btn btn--primary btn--xl btn--wide" href="/">Open the app<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+    </div>
+    <div class="closing__links">
+      <div class="grid">
+        <div class="span-4 stack-4">
+          <a class="nav__logo" href="#top"><img src="favicon.svg" alt="" width="28" height="28">Payday</a>
+          <p class="footer__lede">A wage diary you keep by speaking.</p>
+        </div>
+        <div class="span-2 footer__col"><h3>Ledger</h3><ul><li><a href="#ledger">Contractors</a></li><li><a href="#ledger">Daily entries</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Speech</h3><ul><li><a href="#fallbacks">Read-back</a></li><li><a href="#fallbacks">Number pad</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Welfare</h3><ul><li><a href="#welfare">90-day count</a></li><li><a href="#welfare">WhatsApp summary</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Questions</h3><ul><li><a href="#faq">Languages</a></li><li><a href="mailto:hello@payday.example">Email the team</a></li></ul></div>
+      </div>
+      <div class="footer__legal">
+        <span>&copy; 2026 Payday</span>
+        <div class="socials"></div>
+        <span>Product names and logos are trademarks of their owners.</span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script type="module" src="assets/system.js"></script>
+<script type="module" src="assets/motion/motion.js"></script>
+<script type="module" src="assets/layout/layout.js"></script>
+<script type="module" src="assets/diagrams/mount.js"></script>
+</body>
+</html>
