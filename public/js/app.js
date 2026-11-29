@@ -4,6 +4,8 @@ import { createStore, summary, daysLastYear, inr, summaryText } from './ledger.j
 
 const $ = (s) => document.querySelector(s);
 const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+// /?demo=1 is for recorded demos: no real microphone or voice, sentences are played in by script.
+const DEMO = new URLSearchParams(location.search).has('demo');
 
 // Shown under the mic so a first-time user (or judge) knows what to say.
 const TRY = [
@@ -94,6 +96,7 @@ const loadVoices = () => { voices = window.speechSynthesis?.getVoices?.() || [];
 if ('speechSynthesis' in window) { loadVoices(); speechSynthesis.onvoiceschanged = loadVoices; }
 
 function speak(reply, after) {
+  if (DEMO) return;
   if (!('speechSynthesis' in window)) { after?.(); return; }
   speechSynthesis.cancel();
   const lang = reply.lang === 'en' ? 'en-IN' : 'hi-IN';
@@ -307,7 +310,7 @@ function showAction(a) {
     const link = document.createElement('a'); link.href = a.url; link.target = '_blank'; link.rel = 'noopener';
     link.textContent = 'WhatsApp खोलें';
     box.append(h, pre, link);
-    window.open(a.url, '_blank', 'noopener');
+    if (!DEMO) window.open(a.url, '_blank', 'noopener');
   } else if (a.type === 'helpline') {
     h.textContent = 'मदद लाइन';
     const p = document.createElement('p');
@@ -528,12 +531,45 @@ async function init() {
     if (v) { $('#typed').value = ''; run(v); }
   };
   $('#download').onclick = downloadRecord;
-  if (!SR) showBanner('Speech recognition needs Chrome or Edge. You can still type, or tap a sentence under the mic.');
+  if (!SR && !DEMO) showBanner('Speech recognition needs Chrome or Edge. You can still type, or tap a sentence under the mic.');
   setupChips();
   renderKhata();
   drawWave(true);
   setMode('idle');
   addTurn({ who: 'payday', ...dialog.greet() });
+  if (DEMO) window.__payday = { say: simulateSpeech, noise: () => respond(dialog.noHear()), reset: () => { dialog.reset(); hideKeypad(); $('#action').hidden = true; } };
+}
+
+// ---------- demo playback: shows a sentence arriving as speech ----------
+const pause = (ms) => new Promise((r) => setTimeout(r, ms));
+function fakeWave(ms) {
+  const c = $('#wave'), g = c.getContext('2d'), end = performance.now() + ms;
+  const step = () => {
+    const t = performance.now();
+    if (t > end) { drawWave(true); return; }
+    g.clearRect(0, 0, c.width, c.height);
+    g.lineWidth = 3; g.lineCap = 'round'; g.strokeStyle = '#e2553a'; g.beginPath();
+    for (let x = 0; x <= c.width; x += 6) {
+      const amp = (c.height / 2 - 6) * (0.25 + 0.75 * Math.abs(Math.sin(t * 0.004 + x * 0.013)));
+      const y = c.height / 2 + Math.sin(x * 0.06 + t * 0.02) * amp;
+      x ? g.lineTo(x, y) : g.moveTo(x, y);
+    }
+    g.stroke();
+    requestAnimationFrame(step);
+  };
+  step();
+}
+async function simulateSpeech(text, ms = 2500) {
+  listening = true;
+  setMode('listening');
+  fakeWave(ms);
+  const words = text.split(' ');
+  for (let i = 1; i <= words.length; i++) { showHeard(words.slice(0, i).join(' ')); await pause((ms * 0.85) / words.length); }
+  await pause(ms * 0.15);
+  listening = false;
+  setMode('idle');
+  showHeard('');
+  await run(text);
 }
 
 init().catch((err) => {

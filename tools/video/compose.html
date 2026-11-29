@@ -1,0 +1,50 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>compose</title></head>
+<body style="margin:0;background:#000">
+<canvas id="c" width="1280" height="720"></canvas>
+<script type="module">
+// Plays the recorded frames back at their real times with the voice clips placed where they were spoken,
+// and records both into one WebM file.
+const log = (m) => fetch('/log', { method: 'POST', body: String(m) });
+try {
+  const tl = await (await fetch('timeline.json')).json();
+  const frames = tl.frames.sort((a, b) => a.t - b.t);
+  const imgs = await Promise.all(frames.map((f) => new Promise((r) => { const im = new Image(); im.onload = () => r(im); im.onerror = () => r(null); im.src = 'frames/' + f.file; })));
+  log(`loaded ${imgs.filter(Boolean).length} frames`);
+  const ac = new AudioContext({ sampleRate: 48000 });
+  await ac.resume();
+  const dest = ac.createMediaStreamDestination();
+  const bufs = {};
+  for (const c of tl.cues) bufs[c.id] = await ac.decodeAudioData(await (await fetch('audio/' + c.id + '.wav')).arrayBuffer());
+  const canvas = document.getElementById('c'), g = canvas.getContext('2d');
+  g.drawImage(imgs[0], 0, 0, 1280, 720);
+  const stream = canvas.captureStream(30);
+  stream.addTrack(dest.stream.getAudioTracks()[0]);
+  const type = ['video/webm;codecs=vp9,opus', 'video/webm;codecs=vp8,opus', 'video/webm'].find((t) => MediaRecorder.isTypeSupported(t));
+  const rec = new MediaRecorder(stream, { mimeType: type, videoBitsPerSecond: 6_000_000, audioBitsPerSecond: 160_000 });
+  const chunks = [];
+  rec.ondataavailable = (e) => e.data.size && chunks.push(e.data);
+  rec.onstop = async () => {
+    await fetch('/save', { method: 'POST', body: new Blob(chunks, { type }) });
+    await fetch('/done', { method: 'POST', body: type });
+  };
+  const duration = tl.end - tl.start;
+  rec.start(1000);
+  const t0 = ac.currentTime + 0.25;
+  for (const c of tl.cues) {
+    const s = ac.createBufferSource();
+    s.buffer = bufs[c.id];
+    s.connect(dest);
+    s.start(t0 + (c.t - tl.start));
+  }
+  let i = 0;
+  const tick = setInterval(() => {
+    const el = ac.currentTime - t0;
+    while (i + 1 < frames.length && frames[i + 1].t - tl.start <= el) i++;
+    if (imgs[i]) g.drawImage(imgs[i], 0, 0, 1280, 720);
+    if (el > duration + 0.4) { clearInterval(tick); rec.stop(); }
+  }, 1000 / 30);
+  log(`recording ${duration.toFixed(1)} s as ${type}`);
+} catch (e) { log('compose error: ' + (e && e.stack || e)); }
+</script>
+</body></html>

@@ -6,3 +6,5 @@ data/
 .claude/
 public/about/.taste-skill/
 public/about/shots/
+tools/video/out/
+demo/

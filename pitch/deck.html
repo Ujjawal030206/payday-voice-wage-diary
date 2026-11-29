@@ -103,6 +103,26 @@
 </section>
 
 <section class="slide">
+  <p class="kicker">The working prototype</p>
+  <h2>What you can try today</h2>
+  <div class="cols">
+    <div>
+      <ul>
+        <li><b>Log a day by voice</b> in Hindi, Hinglish, English or with Bhojpuri words: contractor, site, full or half day, rate and advance from one sentence.</li>
+        <li><b>Read-back before saving:</b> nothing is written until "haan"; "nahi, 750 tha" fixes only that field.</li>
+        <li><b>Balances, payments and deletes</b> by voice: "Sharma ji ka kitna baaki hai?", "Sarma ji ne hazaar diye", "Pichla hatao".</li>
+        <li><b>Welfare-board count:</b> days worked in the last 12 months against the 90 the BOCW board asks for, shown as tally marks.</li>
+        <li><b>WhatsApp summary</b> with a day-by-day record, and a minimum-wage warning when a rate is too low.</li>
+      </ul>
+    </div>
+    <div>
+      <div class="box" style="margin-bottom:14px"><h3>When speech fails</h3><p>Noise: a retry prompt, then one question at a time, then a number pad and contractor buttons. Sound-alike names (Sharma, Sarma, शर्मा) match one contractor; rates outside ₹200 to ₹2,000 get a second question; two silences end the call politely.</p></div>
+      <div class="box"><h3>Built to run anywhere</h3><p>One command, docker compose up, with no API keys and no .env file. A GitHub Actions check starts it the same way on every push. 23 automated tests cover the conversation. A product website at /about explains it for NGOs and partners.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide">
   <p class="kicker">2 · Who it is for</p>
   <h2>Daily-wage construction workers, starting at the labour chowk</h2>
   <div class="cols">
@@ -170,7 +190,30 @@
     <div class="box"><h3>Biggest risk: fear of losing work</h3><p>A worker who sends a summary or complains may not be hired the next morning. So the ledger is private by default, sending is always the worker's choice, and complaints go through an NGO or union, not a one-on-one confrontation. The pilot measures how often summaries are sent and money is recovered, not just logins.</p></div>
     <div class="box"><h3>Second risk: speech errors</h3><p>Strong accents on a noisy site cause mistakes. Every entry is read back before saving, numbers are double-checked, and there is always a keypad fallback. The pilot tracks the share of entries corrected.</p></div>
   </div>
-  <p style="margin-top:22px"><span class="tag">Working prototype</span>&nbsp; Web app with voice in Hindi, Hinglish and English · docker compose up · no API keys needed · 22 automated tests</p>
+  <p style="margin-top:22px"><span class="tag">Working prototype</span>&nbsp; Voice app in Hindi, Hinglish and English, plus a product website. Starts with docker compose up, needs no API keys, 23 automated tests.</p>
+</section>
+
+<section class="slide dark">
+  <p class="kicker">Try it</p>
+  <h2>Payday, running on your machine in one command</h2>
+  <div class="cols">
+    <div>
+      <p><b>Code:</b> github.com/Ujjawal030206/payday-voice-wage-diary</p>
+      <p><b>Start:</b> docker compose up, then open localhost:3000 in Chrome or Edge and allow the microphone.</p>
+      <p><b>Website:</b> localhost:3000/about</p>
+      <p><b>No microphone?</b> Type a sentence, or use the demo tools under the mic to play sentences, the 9 pm reminder call, noisy audio and silence.</p>
+    </div>
+    <div class="box">
+      <h3>Say these</h3>
+      <ul>
+        <li>"Aaj Sharma thekedaar ke yahan Sector 62 mein poora din kaam kiya, 700 tay hua, 200 advance liya", then "haan"</li>
+        <li>"Sharma ji ka kitna baaki hai?"</li>
+        <li>"Is saal kitne din kaam hua?"</li>
+        <li>"Sharma ji ko hisaab bhejo"</li>
+        <li>"How much does Yadav owe me?"</li>
+      </ul>
+    </div>
+  </div>
 </section>
 
 </body>

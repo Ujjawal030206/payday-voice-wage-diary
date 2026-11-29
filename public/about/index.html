@@ -101,6 +101,9 @@
   /* tablet and phone: the welfare diagram frame shorter, the questions' side card and the facts list left out so each stays one screen */
   @media (max-width: 1023px) { #faq .panel { display: none; } }
   @media (max-width: 639px) { #faq .faq__item--wide, #faq .span-5 > p { display: none; } }
+  /* short laptop windows: the close keeps its big button whole instead of squeezing it */
+  .closing__cta > .btn--xl { flex-shrink: 0; }
+  @media (max-height: 760px) and (min-width: 640px) { footer.closing { height: auto; } }
   /* the tools Payday runs on, as their real icons */
   #faq .tools { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--s-3) var(--s-6); }
   #faq .tools li { display: flex; align-items: center; gap: var(--s-3); font-size: var(--t-body); }

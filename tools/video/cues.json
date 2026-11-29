@@ -1,0 +1,186 @@
+[
+  {
+    "id": "n01",
+    "voice": "narrator",
+    "do": "about",
+    "caption": "Daily-wage construction workers in India are paid in cash, and only the contractor keeps the record.",
+    "say": "Daily-wage construction workers in India are paid in cash, and only the contractor keeps the record."
+  },
+  {
+    "id": "n03",
+    "voice": "narrator",
+    "do": "scroll:#ledger",
+    "caption": "Payday is a voice wage diary: one sentence each evening keeps the worker's own record.",
+    "say": "Payday is a voice wage diary: one sentence each evening keeps the worker's own record."
+  },
+  {
+    "id": "n04",
+    "voice": "narrator",
+    "do": "app",
+    "note": "Recorded demo: each spoken sentence is played into the app as text. The live microphone works in Chrome.",
+    "caption": "This is the working app. Ramu, a mason, logs today's work.",
+    "say": "This is the working app. Ramu, a mason, logs today's work."
+  },
+  {
+    "id": "w01",
+    "voice": "worker",
+    "app": "आज शर्मा ठेकेदार के यहां सेक्टर 62 में पूरा दिन काम किया 700 तय हुआ 200 एडवांस लिया",
+    "caption": "Today I worked a full day at Sharma's site in Sector 62. Rate 700, took 200 advance.",
+    "say": "Aaj Sharma thekedaar ke yahaan, Sector baasath mein, poora din kaam kiya. Saat sau tay hua, do sau advance liya."
+  },
+  {
+    "id": "p01",
+    "voice": "payday",
+    "caption": "Sharma ji, Sector 62, today, full day, ₹700, ₹200 advance. Is that right?",
+    "say": "Sharma ji, aaj, poora din, saat sau rupaye, do sau advance. Sahi hai?"
+  },
+  {
+    "id": "n05",
+    "voice": "narrator",
+    "caption": "Nothing is saved until he says yes.",
+    "say": "Nothing is saved until he says yes."
+  },
+  {
+    "id": "w02",
+    "voice": "worker",
+    "app": "haan",
+    "caption": "Yes.",
+    "say": "Haan."
+  },
+  {
+    "id": "p02",
+    "voice": "payday",
+    "caption": "Saved. Sharma ji owes you ₹7,000 so far.",
+    "say": "Likh liya. Sharma ji ka ab tak saat hazaar rupaye baaki hai."
+  },
+  {
+    "id": "w03",
+    "voice": "worker",
+    "app": "Sarma ji ne hazaar diye",
+    "caption": "Sarma ji paid me a thousand.",
+    "say": "Sarma ji ne hazaar diye."
+  },
+  {
+    "id": "p03",
+    "voice": "payday",
+    "caption": "Sharma ji paid you ₹1,000 today. Is that right?",
+    "say": "Sharma ji ne aaj hazaar rupaye diye. Sahi hai?"
+  },
+  {
+    "id": "n06",
+    "voice": "narrator",
+    "caption": "Names are matched by sound, so Sarma is still Sharma ji.",
+    "say": "Names are matched by sound, so Sarma is still Sharma ji."
+  },
+  {
+    "id": "w04",
+    "voice": "worker",
+    "app": "haan",
+    "caption": "Yes.",
+    "say": "Haan."
+  },
+  {
+    "id": "p04",
+    "voice": "payday",
+    "caption": "Saved. Sharma ji now owes you ₹6,000.",
+    "say": "Likh liya. Ab Sharma ji ka chhe hazaar rupaye baaki hai."
+  },
+  {
+    "id": "w05",
+    "voice": "worker",
+    "app": "Is saal kitne din kaam hua?",
+    "caption": "How many days did I work this year?",
+    "say": "Is saal kitne din kaam hua?"
+  },
+  {
+    "id": "p05",
+    "voice": "payday",
+    "caption": "76 days so far in 12 months. The welfare board needs 90.",
+    "say": "Chhihattar din hue. Welfare board ke liye nabbe din chahiye."
+  },
+  {
+    "id": "n07",
+    "voice": "narrator",
+    "caption": "Ninety days of work a year qualifies a worker for the construction welfare board.",
+    "say": "Ninety days of work a year qualifies a worker for the construction welfare board."
+  },
+  {
+    "id": "n08",
+    "voice": "narrator",
+    "do": "noise",
+    "caption": "On a loud site, Payday asks again, then one question at a time, then shows buttons.",
+    "say": "On a loud site, Payday asks again, then one question at a time, then shows buttons."
+  },
+  {
+    "id": "w06",
+    "voice": "worker",
+    "do": "reset",
+    "app": "Sharma ji ko hisaab bhejo",
+    "caption": "Send Sharma ji the record.",
+    "say": "Sharma ji ko hisaab bhejo."
+  },
+  {
+    "id": "p06",
+    "voice": "payday",
+    "caption": "Say Sharma ji's number.",
+    "say": "Sharma ji ka number boliye."
+  },
+  {
+    "id": "w07",
+    "voice": "worker",
+    "app": "98765 43210",
+    "caption": "98765 43210",
+    "say": "Nau aath saat chhe paanch, chaar teen do ek shunya."
+  },
+  {
+    "id": "p07",
+    "voice": "payday",
+    "caption": "98 76 54 32 10. Is that right?",
+    "say": "Nau aath, saat chhe, paanch chaar, teen do, ek shunya. Sahi hai?"
+  },
+  {
+    "id": "w08",
+    "voice": "worker",
+    "app": "haan",
+    "caption": "Yes.",
+    "say": "Haan."
+  },
+  {
+    "id": "n09",
+    "voice": "narrator",
+    "caption": "It sends a dated summary on WhatsApp, only when the worker asks.",
+    "say": "It sends a dated summary on WhatsApp, only when the worker asks."
+  },
+  {
+    "id": "w09",
+    "voice": "worker",
+    "app": "How much does Yadav owe me?",
+    "caption": "How much does Yadav owe me?",
+    "say": "How much does Yadav owe me?"
+  },
+  {
+    "id": "p09",
+    "voice": "payday",
+    "caption": "Yadav ji: 4 days, ₹2,600. ₹2,600 due.",
+    "say": "Yadav ji: four days. Two thousand six hundred rupees due."
+  },
+  {
+    "id": "n10",
+    "voice": "narrator",
+    "caption": "It answers in English too. Every entry lands in Ramu's khata.",
+    "say": "It answers in English too. Every entry lands in Ramu's khata."
+  },
+  {
+    "id": "n11",
+    "voice": "narrator",
+    "do": "close",
+    "caption": "Payday starts with one command, docker compose up, and needs no API key.",
+    "say": "Payday starts with one command, docker compose up, and needs no API key."
+  },
+  {
+    "id": "n12",
+    "voice": "narrator",
+    "caption": "Payday. Wages for every day worked.",
+    "say": "Payday. Wages for every day worked."
+  }
+]

@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Payday demo studio</title>
+<style>
+  html, body { margin: 0; width: 1280px; height: 720px; overflow: hidden; background: #0b0c0e; font-family: 'Segoe UI', 'Nirmala UI', system-ui, sans-serif; }
+  #f { position: absolute; left: 0; top: 0; width: 1280px; height: 620px; border: 0; background: #eef0f3; }
+  #band { position: absolute; left: 0; right: 0; top: 620px; height: 100px; display: flex; align-items: center; justify-content: center; padding: 0 56px; box-sizing: border-box; }
+  #cap { color: #fff; font-size: 25px; line-height: 1.3; text-align: center; max-width: 1150px; }
+  #cap b { font-weight: 600; margin-right: 10px; }
+  #cap b.worker { color: #f2c230; } #cap b.payday { color: #8fb3ff; }
+  #note { position: absolute; right: 16px; top: 548px; max-width: 520px; padding: 8px 14px; border-radius: 10px; background: rgb(11 12 14 / .82); color: #e6e9eb; font-size: 14px; line-height: 1.35; opacity: 0; transition: opacity .4s; }
+  #note.on { opacity: 1; }
+  #card { position: absolute; inset: 0; background: #0b0c0e; color: #fff; display: grid; place-content: center; text-align: center; gap: 14px; opacity: 0; transition: opacity .5s; pointer-events: none; }
+  #card.on { opacity: 1; }
+  #card img { width: 84px; height: 84px; margin: 0 auto 6px; }
+  #card h1 { margin: 0; font-size: 64px; font-weight: 700; letter-spacing: -0.02em; }
+  #card p { margin: 0; font-size: 26px; color: #cfd4d8; }
+  #card small { font-size: 18px; color: #8e959b; }
+</style>
+</head>
+<body>
+<iframe id="f" src="about:blank" title="Payday"></iframe>
+<div id="band"><div id="cap"></div></div>
+<div id="note"></div>
+<div id="card"></div>
+<script>
+const $ = (s) => document.querySelector(s);
+const frame = $('#f');
+window.studio = {
+  go(url) {
+    return new Promise((done) => {
+      frame.onload = () => setTimeout(done, 1400);
+      frame.src = url;
+    });
+  },
+  win: () => frame.contentWindow,
+  caption(voice, text) {
+    const cap = $('#cap');
+    cap.textContent = '';
+    if (voice === 'worker' || voice === 'payday') {
+      const b = document.createElement('b');
+      b.className = voice;
+      b.textContent = voice === 'worker' ? 'Ramu' : 'Payday';
+      cap.append(b);
+    }
+    cap.append(document.createTextNode(text));
+  },
+  clear() { $('#cap').textContent = ''; },
+  note(text) { $('#note').textContent = text; $('#note').classList.toggle('on', !!text); },
+  card(html) { $('#card').innerHTML = html; $('#card').classList.add('on'); },
+  hideCard() { $('#card').classList.remove('on'); },
+  // smooth scroll inside the framed page, so the move is visible in the recording
+  scrollTo(selector, ms = 1400) {
+    const w = frame.contentWindow, d = w.document;
+    const el = d.querySelector(selector);
+    const from = w.scrollY, to = el ? el.getBoundingClientRect().top + from : d.body.scrollHeight;
+    const t0 = performance.now();
+    return new Promise((done) => {
+      const step = (t) => {
+        const k = Math.min(1, (t - t0) / ms), e = k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2;
+        w.scrollTo(0, from + (to - from) * e);
+        k < 1 ? requestAnimationFrame(step) : done();
+      };
+      requestAnimationFrame(step);
+    });
+  },
+};
+</script>
+</body>
+</html>
