@@ -446,8 +446,18 @@ function renderKhata() {
       : 'आप मज़दूर कल्याण बोर्ड (BOCW) में रजिस्टर कर सकते हैं।'}<br>
     ${left ? `${left} more days of work and you can register with the construction welfare board.`
       : 'You can register with the construction welfare board.'}</p></div>`;
+  snapToLines($('.tally-body'));
   freshEntry = null;
 }
+
+// Round a block's height up to whole notebook lines so whatever follows stays on the rules.
+function snapToLines(el) {
+  if (!el || !el.offsetParent) return;
+  el.style.minHeight = '';
+  const line = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--line-h')) || 38;
+  el.style.minHeight = `${Math.ceil(el.offsetHeight / line) * line}px`;
+}
+window.addEventListener('resize', () => snapToLines($('.tally-body')));
 
 function markRow(id, entryId) {
   openRows.add(id);
@@ -461,6 +471,7 @@ function markRow(id, entryId) {
 function showTab(name) {
   document.body.dataset.tab = name;
   document.querySelectorAll('.tab').forEach((t) => t.setAttribute('aria-selected', String(t.dataset.tab === name)));
+  if (name === 'khata') snapToLines($('.tally-body'));
 }
 
 function showBanner(msg) {

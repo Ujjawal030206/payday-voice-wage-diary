@@ -89,10 +89,14 @@ export class Dialog {
       return this.reply(`एक-एक करके पूछता हूँ। ${q.hi}`, `Let me ask one thing at a time. ${q.en}`, { expectAnswer: true });
     }
     const q = this.question(this.field || 'contractor');
-    return this.reply(`बटन दबाकर बताइए। ${q.hi}`, `Use the buttons instead. ${q.en}`, {
-      keypad: true,
-      buttons: this.store.state.contractors.map((c) => c.name),
-    });
+    return this.reply(`बटन दबाकर बताइए। ${q.hi}`, `Use the buttons instead. ${q.en}`, this.buttonsFor(this.field || 'contractor'));
+  }
+
+  // Number pad for amounts and phone numbers; name or day buttons otherwise.
+  buttonsFor(field) {
+    if (field === 'contractor') return { buttons: this.store.state.contractors.map((c) => c.name) };
+    if (field === 'date') return { buttons: ['आज', 'कल', 'परसों'] };
+    return { keypad: true, buttons: [] };
   }
 
   silence() {
@@ -109,7 +113,7 @@ export class Dialog {
   async handle(text) {
     const tokens = tokenize(text);
     if (!tokens.length) return this.noHear();
-    this.fails = 0;
+    if (this.state === 'idle') this.fails = 0; // keep counting misses while answering a question
     this.silences = 0;
     const p = parse(text, this.store.state.contractors);
     if (p.english) this.lang = 'en';
@@ -404,6 +408,7 @@ export class Dialog {
       return this.reply(`${pairs}। सही है?`, `${pairs}. Is that right?`, { expectAnswer: true });
     }
     this.field = null;
+    this.fails = 0;
     return { ...this.next(), captureClip: true };
   }
 
@@ -411,9 +416,7 @@ export class Dialog {
     this.fails++;
     const q = this.question(field);
     if (this.fails >= 3) {
-      return this.reply(`बटन दबाकर बताइए। ${q.hi}`, `Use the buttons. ${q.en}`, {
-        expectAnswer: true, keypad: true, buttons: field === 'contractor' ? this.store.state.contractors.map((c) => c.name) : [],
-      });
+      return this.reply(`बटन दबाकर बताइए। ${q.hi}`, `Use the buttons. ${q.en}`, { expectAnswer: true, ...this.buttonsFor(field) });
     }
     return this.reply(`समझ नहीं आया। ${q.hi}`, `I didn't catch that. ${q.en}`, { expectAnswer: true });
   }

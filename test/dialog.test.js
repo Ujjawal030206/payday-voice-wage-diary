@@ -108,7 +108,21 @@ test('noise: retry, then step mode, then keypad', async () => {
   const { d } = setup();
   assert.match(d.noHear().hi, /आवाज़ साफ़ नहीं आई/);
   assert.match(d.noHear().hi, /एक-एक करके पूछता हूँ। किस ठेकेदार/);
-  assert.equal(d.noHear().keypad, true);
+  const r3 = d.noHear();
+  assert.deepEqual(r3.buttons, ['Sharma', 'Yadav', 'Verma']); // asking for a name: name buttons, no number pad
+  assert.ok(!r3.keypad);
+  await d.handle('Sharma');
+  assert.equal(d.field, null); // rate came from history, so it goes straight to read-back
+});
+
+test('number pad appears when an amount is not understood', async () => {
+  const { d } = setup();
+  await d.handle('Sharma ji ne paise diye');
+  assert.equal(d.field, 'amount');
+  await d.handle('pata nahi');
+  await d.handle('pata nahi');
+  const r = await d.handle('pata nahi');
+  assert.equal(r.keypad, true);
 });
 
 test('silence twice ends the call', () => {

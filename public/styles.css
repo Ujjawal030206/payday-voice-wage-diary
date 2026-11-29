@@ -247,7 +247,7 @@ button { cursor: pointer; }
 
 /* ---------- small screens: one panel at a time ---------- */
 @media (max-width: 959px) {
-  .layout { grid-template-columns: 1fr; padding-top: 12px; }
+  .layout { grid-template-columns: minmax(0, 1fr); padding-top: 12px; }
   .call { position: static; }
   body[data-tab='call'] #khata, body[data-tab='khata'] #call { display: none; }
   .tabs {
@@ -294,3 +294,16 @@ button { cursor: pointer; }
   .page-date { font-size: .85rem; white-space: nowrap; }
   .row-name small { display: none; }
 }
+
+/* keep everything below the ledger on the notebook's 38px rhythm */
+.tally-body { box-sizing: border-box; }
+.download { height: calc(var(--line-h) * 2 - 10px); margin-top: calc(var(--line-h) + 5px); justify-content: center; padding-top: 0; padding-bottom: 0; }
+
+/* banner lines up with the two panels */
+.banner { width: calc(min(1240px, 100%) - 2 * clamp(16px, 3vw, 32px)); max-width: none; }
+/* the sticky call panel never hides its own bottom (demo tools, type box) */
+@media (min-width: 960px) {
+  .call { max-height: calc(100vh - 32px); overflow-y: auto; scrollbar-width: thin; scrollbar-color: var(--rebar-3) transparent; }
+}
+/* header content lines up with the panels below on wide screens */
+.bar { padding-inline: max(clamp(16px, 3vw, 32px), calc((100% - 1240px) / 2 + clamp(16px, 3vw, 32px))); }

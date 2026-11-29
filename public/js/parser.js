@@ -355,7 +355,7 @@ export function parse(text, contractors = []) {
     && (has(tokens, K.days) || !r.matches?.length) && !hasNum) r.intent = 'days_count';
   else if (tokens.includes('board') || tokens.includes('welfare') || tokens.includes(normalize('बोर्ड'))) r.intent = 'days_count';
   else if (has(tokens, K.balance) || (has(tokens, K.howMuch) && !hasNum)) r.intent = 'balance';
-  else if (has(tokens, K.pay) && hasNum && !advIdx.length && !has(tokens, K.work)) r.intent = 'payment';
+  else if (has(tokens, K.pay) && (hasNum || has(tokens, NE)) && !advIdx.length && !has(tokens, K.work)) r.intent = 'payment';
   else if (has(tokens, K.work) || advIdx.length || r.dayType || (hasNum && (r.matches || has(tokens, K.rateHint))))
     r.intent = 'log_work';
   else if (isYes(tokens)) r.intent = 'yes';
