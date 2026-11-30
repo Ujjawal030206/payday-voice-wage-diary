@@ -18,11 +18,11 @@ Without Docker (Node 20+):
 npm start
 ```
 
-Use **Chrome or Edge** for speech recognition. The microphone works on `localhost`. In other browsers, use the type box or the demo panel.
+Use **Chrome or Edge** for speech recognition. Browsers allow the microphone on `localhost`. In other browsers, use the type box or the demo panel.
 
 ## Try it
 
-Tap the orange mic and say:
+Tap the yellow mic and say:
 
 | Say | Payday does |
 |---|---|
@@ -31,7 +31,7 @@ Tap the orange mic and say:
 | "Sarma ji ne hazaar diye" | Matches Sharma despite the spelling, records ₹1,000 paid |
 | "Is saal kitne din kaam hua?" | Days worked in the last 12 months, against the 90 days needed for the construction welfare board |
 | "Sharma ji ko hisaab bhejo" | Asks for the number, reads it back, opens WhatsApp with a day-by-day summary |
-| "Shikayat karni hai" | Shows the helpline and a download of the full record |
+| "Shikayat karni hai" | Shows the helpline number if one is set, and a download of the full record |
 | "Pichla hatao" | Removes the last entry after confirming |
 
 The **Demo panel** under the mic sends the same sentences without a microphone. It also simulates the 9 pm reminder call, noisy audio and silence, and resets the demo data. The demo worker Ramu starts with Sharma ji owing ₹6,500 and Yadav ji owing ₹2,600.
@@ -45,6 +45,16 @@ The **Demo panel** under the mic sends the same sentences without a microphone. 
 - **Corrections:** "nahi, 750 tha" fixes the rate directly. "ruko" cancels. A new question in the middle of a flow drops the old one.
 - **Silence:** the question is repeated once, then Payday ends politely.
 - **Minimum wage:** a rate below `MIN_DAILY_WAGE` triggers a spoken warning. The default 700 is a demo value; set it from your state's latest notification.
+
+## Known limits
+
+- Single-user prototype with no login: anyone who can open the app can see and change the ledger. Use demo data only.
+- Tested with typed and scripted sentences. Live microphone accuracy has not been measured, and it has not been tested with workers on a site.
+- The 90-day count is the worker's own record. Each welfare board decides what proof it accepts.
+
+## Third-party code
+
+`public/about/assets` is the kit of the open-source [taste-skill](https://github.com/Leonxlnx/taste-skill) (MIT), used for the website only. The app, server, parser, conversation engine and tests are written for this project.
 
 ## How it is built
 
@@ -62,4 +72,4 @@ The **Demo panel** under the mic sends the same sentences without a microphone. 
 npm test
 ```
 
-There are 22 tests covering numbers, name matching, the full log/confirm/correct flow, noise, silence, the Bhojpuri mix, English, WhatsApp, deletion and the welfare-board count.
+There are 23 tests covering numbers, name matching, the full log/confirm/correct flow, noise, silence, the Bhojpuri mix, English, WhatsApp, deletion and the welfare-board count.

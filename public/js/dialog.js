@@ -502,8 +502,8 @@ export class Dialog {
     let hi = `लिख लिया। ${this.hiName(c)} का अब तक ${s.balance} रुपये बाकी है।`;
     let en = `Saved. ${this.enName(c)} owes you ${inr(s.balance)} so far.`;
     if (this.minDailyWage && pend.dayType === 'full' && pend.rate < this.minDailyWage) {
-      hi += ` ध्यान दें: सरकारी न्यूनतम मज़दूरी ${this.minDailyWage} रुपये रोज़ है।`;
-      en += ` Note: the government minimum wage is ${inr(this.minDailyWage)} a day.`;
+      hi += ` ध्यान दें: ऐप में सेट न्यूनतम मज़दूरी ${this.minDailyWage} रुपये रोज़ है।`;
+      en += ` Note: the minimum wage set in the app is ${inr(this.minDailyWage)} a day.`;
     }
     this.reset();
     return this.reply(hi, en, { saved: true, savedEntryId: entry.id, showCard: c.id, belowMinimum: pend.rate < this.minDailyWage });
@@ -547,10 +547,10 @@ export class Dialog {
     const left = Math.max(0, BOCW_DAYS - d);
     const hi = left
       ? `पिछले 12 महीनों में ${d} दिन काम हुआ। वेलफेयर बोर्ड के लिए 90 दिन चाहिए, ${left} दिन और।`
-      : `पिछले 12 महीनों में ${d} दिन काम हुआ। आप वेलफेयर बोर्ड में रजिस्टर कर सकते हैं।`;
+      : `पिछले 12 महीनों में ${d} दिन काम हुआ। वेलफेयर बोर्ड की 90 दिन की शर्त पूरी हुई।`;
     const en = left
       ? `You worked ${d} days in the last 12 months. The welfare board needs 90, so ${left} more.`
-      : `You worked ${d} days in the last 12 months. You can register with the welfare board.`;
+      : `You worked ${d} days in the last 12 months. That meets the welfare board's 90-day condition.`;
     return this.reply(hi, en, { showLedger: true });
   }
 
@@ -598,8 +598,8 @@ export class Dialog {
         'The helpline number is not set (HELPLINE_NUMBER). Your full record is ready to download.',
         { action: { type: 'helpline', number: null } });
     }
-    return this.reply('आपको मदद लाइन से जोड़ रहा हूँ। आपका हिसाब साथ जाएगा।',
-      "Connecting you to the helpline. Your record goes with you.", { action: { type: 'helpline', number: this.helpline } });
+    return this.reply('यह मदद लाइन का नंबर है। आपका हिसाब डाउनलोड के लिए तैयार है।',
+      "Here is the helpline number. Your record is ready to download.", { action: { type: 'helpline', number: this.helpline } });
   }
 
   // ---------- delete last ----------

@@ -1,5 +1,5 @@
 // Records the Payday demo video: drives the app in headless Chrome to the script in cues.json,
-// captures the screen, then mixes the frames with the voice clips (made by tts.ps1) into a WebM.
+// captures the screen, then mixes the frames with the voice clips (made by tts.py) into a WebM.
 // Usage: node tools/video/record.mjs   (the Payday server must be running on port 3000)
 import { spawn } from 'node:child_process';
 import fs from 'node:fs';
@@ -136,9 +136,9 @@ async function main() {
       const len = lengths[c.id];
       placed.push({ id: c.id, t: now() });
       if (c.app) p.ev(`studio.win().__payday.say(${JSON.stringify(c.app)}, ${Math.round(len * 1000)})`);
-      if (c.do === 'noise') p.ev(`(() => { const w = studio.win(); w.__payday.noise(); setTimeout(() => w.__payday.noise(), 2600); setTimeout(() => w.__payday.noise(), 5200); })()`);
-      await sleep(len * 1000 + (c.voice === 'worker' ? 450 : 350));
-      if (c.id === 'n04') await p.ev('studio.note("")').catch(() => {});
+      if (c.do === 'noise') p.ev(`(() => { const w = studio.win(); w.__payday.noise(); setTimeout(() => w.__payday.noise(), 1900); setTimeout(() => w.__payday.noise(), 3800); })()`);
+      await sleep(len * 1000 + (c.do === 'noise' ? 1800 : c.voice === 'worker' ? 550 : 600));
+      if (c.id === 'p02') await p.ev('studio.note("")').catch(() => {});
       if (c.do === 'noise') await p.ev('studio.win().__payday.reset()');
     }
     await p.ev('studio.clear()');
@@ -165,4 +165,4 @@ async function main() {
   }
 }
 
-main().catch((e) => { console.error(e); process.exit(1); });
+main().then(() => process.exit(0)).catch((e) => { console.error(e); process.exit(1); });

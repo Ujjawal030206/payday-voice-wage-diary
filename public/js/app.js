@@ -445,10 +445,10 @@ function renderKhata() {
   const left = Math.max(0, 90 - done);
   $('#bocw').innerHTML = `<p class="tally-title">वेलफेयर बोर्ड के लिए काम के दिन</p><div class="tally-body">${tallySvg(done)}
     <p class="tally-note"><b>${done} / 90 दिन</b> पिछले 12 महीनों में। ${left
-      ? `${left} दिन और, फिर मज़दूर कल्याण बोर्ड (BOCW) में रजिस्टर कर सकते हैं।`
-      : 'आप मज़दूर कल्याण बोर्ड (BOCW) में रजिस्टर कर सकते हैं।'}<br>
-    ${left ? `${left} more days of work and you can register with the construction welfare board.`
-      : 'You can register with the construction welfare board.'}</p></div>`;
+      ? `मज़दूर कल्याण बोर्ड (BOCW) की 90 दिन की शर्त के लिए ${left} दिन और।`
+      : 'मज़दूर कल्याण बोर्ड (BOCW) की 90 दिन की शर्त पूरी हुई।'}<br>
+    ${left ? `${left} more days to meet the 90-day condition. This is your own count, not official proof.`
+      : 'The 90-day condition is met. This is your own count, not official proof.'}</p></div>`;
   snapToLines($('.tally-body'));
   freshEntry = null;
 }

@@ -3,184 +3,212 @@
     "id": "n01",
     "voice": "narrator",
     "do": "about",
-    "caption": "Daily-wage construction workers in India are paid in cash, and only the contractor keeps the record.",
-    "say": "Daily-wage construction workers in India are paid in cash, and only the contractor keeps the record."
+    "caption": "Many daily-wage construction workers in India are paid in cash, and often only the contractor keeps a record.",
+    "say": "Many daily-wage construction workers in India are paid in cash, and often only the contractor keeps a record.",
+    "lang": "en-us"
   },
   {
     "id": "n03",
     "voice": "narrator",
     "do": "scroll:#ledger",
-    "caption": "Payday is a voice wage diary: one sentence each evening keeps the worker's own record.",
-    "say": "Payday is a voice wage diary: one sentence each evening keeps the worker's own record."
+    "caption": "Payday is a voice wage diary. One sentence each evening keeps the worker's own record.",
+    "say": "Payday is a voice wage diary. One sentence each evening keeps the worker's own record.",
+    "lang": "en-us"
   },
   {
     "id": "n04",
     "voice": "narrator",
     "do": "app",
-    "note": "Recorded demo: each spoken sentence is played into the app as text. The live microphone works in Chrome.",
+    "note": "Recorded demo: the voices are AI voice-over, and each spoken line is played into the app as text.",
     "caption": "This is the working app. Ramu, a mason, logs today's work.",
-    "say": "This is the working app. Ramu, a mason, logs today's work."
+    "say": "This is the working app. Ramu, a mason, logs today's work.",
+    "lang": "en-us"
   },
   {
     "id": "w01",
     "voice": "worker",
     "app": "आज शर्मा ठेकेदार के यहां सेक्टर 62 में पूरा दिन काम किया 700 तय हुआ 200 एडवांस लिया",
     "caption": "Today I worked a full day at Sharma's site in Sector 62. Rate 700, took 200 advance.",
-    "say": "Aaj Sharma thekedaar ke yahaan, Sector baasath mein, poora din kaam kiya. Saat sau tay hua, do sau advance liya."
+    "say": "आज शर्मा ठेकेदार के यहाँ, सेक्टर बासठ में, पूरा दिन काम किया। सात सौ तय हुआ, दो सौ एडवांस लिया।",
+    "lang": "hi"
   },
   {
     "id": "p01",
     "voice": "payday",
-    "caption": "Sharma ji, Sector 62, today, full day, ₹700, ₹200 advance. Is that right?",
-    "say": "Sharma ji, aaj, poora din, saat sau rupaye, do sau advance. Sahi hai?"
+    "caption": "Sharma ji, Sector 62, today, full day, ₹700 a day, ₹200 advance. Is that right?",
+    "say": "शर्मा जी, सेक्टर बासठ, आज, पूरा दिन, सात सौ रुपये, दो सौ एडवांस। सही है?",
+    "lang": "hi"
   },
   {
     "id": "n05",
     "voice": "narrator",
     "caption": "Nothing is saved until he says yes.",
-    "say": "Nothing is saved until he says yes."
+    "say": "Nothing is saved until he says yes.",
+    "lang": "en-us"
   },
   {
     "id": "w02",
     "voice": "worker",
-    "app": "haan",
-    "caption": "Yes.",
-    "say": "Haan."
+    "app": "हाँ सही है",
+    "caption": "Yes, that's right.",
+    "say": "हाँ, सही है।",
+    "lang": "hi"
   },
   {
     "id": "p02",
     "voice": "payday",
     "caption": "Saved. Sharma ji owes you ₹7,000 so far.",
-    "say": "Likh liya. Sharma ji ka ab tak saat hazaar rupaye baaki hai."
+    "say": "लिख लिया। शर्मा जी का अब तक सात हज़ार रुपये बाकी है।",
+    "lang": "hi"
   },
   {
     "id": "w03",
     "voice": "worker",
     "app": "Sarma ji ne hazaar diye",
     "caption": "Sarma ji paid me a thousand.",
-    "say": "Sarma ji ne hazaar diye."
+    "say": "सरमा जी ने हज़ार दिए।",
+    "lang": "hi"
   },
   {
     "id": "p03",
     "voice": "payday",
     "caption": "Sharma ji paid you ₹1,000 today. Is that right?",
-    "say": "Sharma ji ne aaj hazaar rupaye diye. Sahi hai?"
+    "say": "शर्मा जी ने आज एक हज़ार रुपये दिए। सही है?",
+    "lang": "hi"
   },
   {
     "id": "n06",
     "voice": "narrator",
     "caption": "Names are matched by sound, so Sarma is still Sharma ji.",
-    "say": "Names are matched by sound, so Sarma is still Sharma ji."
+    "say": "Names are matched by sound, so Sarma is still Sharma ji.",
+    "lang": "en-us"
   },
   {
     "id": "w04",
     "voice": "worker",
-    "app": "haan",
-    "caption": "Yes.",
-    "say": "Haan."
+    "app": "हाँ सही है",
+    "caption": "Yes, that's right.",
+    "say": "हाँ, सही है।",
+    "lang": "hi"
   },
   {
     "id": "p04",
     "voice": "payday",
     "caption": "Saved. Sharma ji now owes you ₹6,000.",
-    "say": "Likh liya. Ab Sharma ji ka chhe hazaar rupaye baaki hai."
+    "say": "लिख लिया। अब शर्मा जी का छह हज़ार रुपये बाकी है।",
+    "lang": "hi"
   },
   {
     "id": "w05",
     "voice": "worker",
-    "app": "Is saal kitne din kaam hua?",
+    "app": "इस साल कितने दिन काम हुआ?",
     "caption": "How many days did I work this year?",
-    "say": "Is saal kitne din kaam hua?"
+    "say": "इस साल कितने दिन काम हुआ?",
+    "lang": "hi"
   },
   {
     "id": "p05",
     "voice": "payday",
-    "caption": "76 days so far in 12 months. The welfare board needs 90.",
-    "say": "Chhihattar din hue. Welfare board ke liye nabbe din chahiye."
+    "caption": "You worked 76 days in the last 12 months. The welfare board needs 90, so 14 more.",
+    "say": "पिछले बारह महीनों में छिहत्तर दिन काम हुआ। वेलफेयर बोर्ड के लिए नब्बे दिन चाहिए, चौदह दिन और।",
+    "lang": "hi"
   },
   {
     "id": "n07",
     "voice": "narrator",
-    "caption": "Ninety days of work a year qualifies a worker for the construction welfare board.",
-    "say": "Ninety days of work a year qualifies a worker for the construction welfare board."
+    "caption": "Ninety days of building work in a year is one condition for registering with the construction welfare board.",
+    "say": "Ninety days of building work in a year is one condition for registering with the construction welfare board.",
+    "lang": "en-us"
   },
   {
     "id": "n08",
     "voice": "narrator",
     "do": "noise",
-    "caption": "On a loud site, Payday asks again, then one question at a time, then shows buttons.",
-    "say": "On a loud site, Payday asks again, then one question at a time, then shows buttons."
+    "caption": "On a loud site, Payday asks again, then asks one question at a time, then shows buttons.",
+    "say": "On a loud site, Payday asks again, then asks one question at a time, then shows buttons.",
+    "lang": "en-us"
   },
   {
     "id": "w06",
     "voice": "worker",
     "do": "reset",
-    "app": "Sharma ji ko hisaab bhejo",
+    "app": "शर्मा जी को हिसाब भेजो",
     "caption": "Send Sharma ji the record.",
-    "say": "Sharma ji ko hisaab bhejo."
+    "say": "शर्मा जी को हिसाब भेजो।",
+    "lang": "hi"
   },
   {
     "id": "p06",
     "voice": "payday",
-    "caption": "Say Sharma ji's number.",
-    "say": "Sharma ji ka number boliye."
+    "caption": "Say Sharma ji's phone number.",
+    "say": "शर्मा जी का नंबर बोलिए।",
+    "lang": "hi"
   },
   {
     "id": "w07",
     "voice": "worker",
     "app": "98765 43210",
     "caption": "98765 43210",
-    "say": "Nau aath saat chhe paanch, chaar teen do ek shunya."
+    "say": "नौ आठ सात छह पाँच, चार तीन दो एक शून्य।",
+    "lang": "hi"
   },
   {
     "id": "p07",
     "voice": "payday",
     "caption": "98 76 54 32 10. Is that right?",
-    "say": "Nau aath, saat chhe, paanch chaar, teen do, ek shunya. Sahi hai?"
+    "say": "नौ आठ, सात छह, पाँच चार, तीन दो, एक शून्य। सही है?",
+    "lang": "hi"
   },
   {
     "id": "w08",
     "voice": "worker",
-    "app": "haan",
-    "caption": "Yes.",
-    "say": "Haan."
+    "app": "हाँ सही है",
+    "caption": "Yes, that's right.",
+    "say": "हाँ, सही है।",
+    "lang": "hi"
   },
   {
     "id": "n09",
     "voice": "narrator",
-    "caption": "It sends a dated summary on WhatsApp, only when the worker asks.",
-    "say": "It sends a dated summary on WhatsApp, only when the worker asks."
+    "caption": "It prepares a dated WhatsApp summary, only when the worker asks.",
+    "say": "It prepares a dated WhatsApp summary, only when the worker asks.",
+    "lang": "en-us"
   },
   {
     "id": "w09",
     "voice": "worker",
     "app": "How much does Yadav owe me?",
     "caption": "How much does Yadav owe me?",
-    "say": "How much does Yadav owe me?"
+    "say": "How much does Yadav owe me?",
+    "lang": "en-us"
   },
   {
     "id": "p09",
     "voice": "payday",
     "caption": "Yadav ji: 4 days, ₹2,600. ₹2,600 due.",
-    "say": "Yadav ji: four days. Two thousand six hundred rupees due."
+    "say": "Yadav ji: four days, two thousand six hundred rupees. Two thousand six hundred rupees due.",
+    "lang": "en-us"
   },
   {
     "id": "n10",
     "voice": "narrator",
     "caption": "It answers in English too. Every entry lands in Ramu's khata.",
-    "say": "It answers in English too. Every entry lands in Ramu's khata."
+    "say": "It answers in English too. Every entry lands in Ramu's khata.",
+    "lang": "en-us"
   },
   {
     "id": "n11",
     "voice": "narrator",
     "do": "close",
     "caption": "Payday starts with one command, docker compose up, and needs no API key.",
-    "say": "Payday starts with one command, docker compose up, and needs no API key."
+    "say": "Payday starts with one command, docker compose up, and needs no API key.",
+    "lang": "en-us"
   },
   {
     "id": "n12",
     "voice": "narrator",
     "caption": "Payday. Wages for every day worked.",
-    "say": "Payday. Wages for every day worked."
+    "say": "Payday. Wages for every day worked.",
+    "lang": "en-us"
   }
 ]

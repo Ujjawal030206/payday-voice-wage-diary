@@ -100,7 +100,7 @@
   @media (max-width: 639px) { #fallbacks .panel { --p-h: 180px; } }
   /* tablet and phone: the welfare diagram frame shorter, the questions' side card and the facts list left out so each stays one screen */
   @media (max-width: 1023px) { #faq .panel { display: none; } }
-  @media (max-width: 639px) { #faq .faq__item--wide, #faq .span-5 > p { display: none; } }
+  @media (max-width: 639px) { #faq .span-5 > p { display: none; } }
   /* short laptop windows: the close keeps its big button whole instead of squeezing it */
   .closing__cta > .btn--xl { flex-shrink: 0; }
   @media (max-height: 760px) and (min-width: 640px) { footer.closing { height: auto; } }
@@ -192,7 +192,7 @@
       <div class="hero__c">
         <a class="pill" href="#fallbacks"><span>Speaks Hindi and English</span><span class="muted">See how it listens</span></a>
         <h1 id="hero-h">Voice wage diary for site workers</h1>
-        <p class="hero__lead">Say the day's work in one 15-second sentence each evening. Payday reads it back, saves the rate and the advance, and tells you what each contractor still owes.</p>
+        <p class="hero__lead">Say the day's work in one sentence each evening. Payday reads it back, saves the rate and the advance, and counts your days toward the welfare board's 90.</p>
         <div class="btn-row"><a class="btn btn--primary" href="/">Open the app</a><a class="btn btn--secondary" href="#ledger">See the ledger</a></div>
       </div>
       <div class="hero__window" data-fx="painterly-landscape" data-fx-seed="11" role="img" aria-label="Payday answering how much Sharma ji still owes: 11 days at 700 rupees, minus 1,200 advance, 6,500 rupees due">
@@ -253,7 +253,7 @@
                   <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="1">SH</span><span class="ui-win__who">Sharma ji</span><span class="ui-win__sub">Full day · ₹700 · Sector 62</span><span class="ui-win__st is-done" data-st>Saved</span><span class="ui-win__age">28 Nov</span></li>
                   <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="1">SH</span><span class="ui-win__who">Sharma ji</span><span class="ui-win__sub">Full day · ₹700 · Sector 62</span><span class="ui-win__st is-done" data-st>Saved</span><span class="ui-win__age">27 Nov</span></li>
                   <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="1">SH</span><span class="ui-win__who">Sharma ji</span><span class="ui-win__sub">Full day · ₹700 · advance ₹700</span><span class="ui-win__st is-done" data-st>Saved</span><span class="ui-win__age">25 Nov</span></li>
-                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="3">YA</span><span class="ui-win__who">Yadav ji</span><span class="ui-win__sub">Full day · ₹650 · Noida Phase 2</span><span class="ui-win__st is-you" data-st>Below minimum</span><span class="ui-win__age">31 Oct</span></li>
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="3">YA</span><span class="ui-win__who">Yadav ji</span><span class="ui-win__sub">Full day · ₹650 · Noida Phase 2</span><span class="ui-win__st is-you" data-st>Below set minimum</span><span class="ui-win__age">31 Oct</span></li>
                   <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="3">YA</span><span class="ui-win__who">Yadav ji</span><span class="ui-win__sub">Full day · ₹650 · Noida Phase 2</span><span class="ui-win__st is-done" data-st>Saved</span><span class="ui-win__age">30 Oct</span></li>
                   <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="4">VE</span><span class="ui-win__who">Verma ji</span><span class="ui-win__sub">Paid ₹36,000 for 60 days</span><span class="ui-win__st is-done" data-st>Settled</span><span class="ui-win__age">1 Oct</span></li>
                   <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="4">VE</span><span class="ui-win__who">Verma ji</span><span class="ui-win__sub">Full day · ₹600 · Gurugram</span><span class="ui-win__st is-done" data-st>Saved</span><span class="ui-win__age">29 Sep</span></li>
@@ -370,7 +370,7 @@
       <div class="grid">
         <article class="card card--row card--open span-6">
           <h3>Asks 1 question at a time</h3>
-          <p>After two misheard tries Payday asks for the contractor, then the rate, then the advance. A third opens a number pad.</p>
+          <p>After two misheard tries Payday asks for the contractor, then the rate, then the advance. A third shows name buttons or a number pad.</p>
           <div class="panel" data-fx="grain-gradient" data-fx-seed="23" data-fx-params='{"drift":0}'>
             <div class="stage stage--fade-b"><div class="at-rise fit" style="--fit-max:340px;--ax:max(24px, 50% - 170px);--ay:40px;--ay-sm:24px">
               <div class="ui ui-panel ui-checks" data-ui="checklist">
@@ -414,7 +414,7 @@
     <div class="wrap">
       <div data-moment="liquid-type" class="section-head" style="max-width:none">
         <h2 class="mo-lt__type" id="promise-h">Wages for every day worked</h2>
-        <p class="t-lead">Rates and advances are agreed out loud on site. Payday keeps each one in the worker's own voice, dated, so pay day starts from a record instead of memory.</p>
+        <p class="t-lead">Rates and advances are agreed out loud on site. Payday writes each one down with its date, so pay day starts from a record instead of memory.</p>
       </div>
     </div>
   </section>
@@ -424,19 +424,19 @@
       <div class="grid">
         <div class="span-5 stack-6">
           <h2 id="welfare-h">One sentence updates Payday's record</h2>
-          <p class="t-lead">Each saved day moves the contractor's balance, counts toward the 90 days of building work a year that a state welfare board asks for, and can go to the contractor as a WhatsApp summary.</p>
+          <p class="t-lead">Each saved day moves the contractor's balance, adds to your own count toward the 90 days of building work a state welfare board asks for, and can go to the contractor as a WhatsApp summary.</p>
           <ul class="facts stack-3">
             <li>Days counted from the last 12 months</li>
             <li>Summary sent only when the worker asks</li>
-            <li>Rates under the minimum wage are flagged</li>
+            <li>Rates under the minimum you set are flagged</li>
           </ul>
-          <a class="link" href="#faq">Read who sees the ledger</a>
+          <a class="link" href="#faq">Read about privacy</a>
         </div>
         <div class="frame frame--split span-6 start-7">
           <div class="dg" data-diagram data-dg-still><script type="application/json">{
             "layout": "lanes", "size": "card",
             "alt": "One spoken sentence goes to Payday, which saves the day, updates the contractor's balance, adds a day to the welfare-board count and prepares a WhatsApp summary.",
-            "input": { "label": "One sentence", "icon": "ui:message-square", "meta": "15 s" },
+            "input": { "label": "One sentence", "icon": "ui:message-square" },
             "core": { "label": "Payday", "icon": "ui:receipt" },
             "lanes": [
               { "label": "Balance", "icon": "ui:banknote", "done": true, "sub": "₹7,000 due" },
@@ -454,7 +454,7 @@
       <div class="grid grid--top">
         <div class="span-5 stack-4">
           <h2 id="faq-h">Questions</h2>
-          <p class="muted">What workers, NGOs and site supervisors ask first.</p>
+          <p class="muted">What the prototype does, and what it does not do yet.</p>
           <a class="link" href="mailto:hello@payday.example">Email the team</a>
           <ul class="tools" aria-label="Works with">
             <li><img data-icon="chrome" src="assets/icons/chrome.svg" alt="" width="28" height="28">Runs in Chrome</li>
@@ -473,10 +473,10 @@
         </div>
         <div class="faq span-6 start-7">
           <div class="faq__item"><h3>Which languages does Payday understand?</h3><p>Hindi in Devanagari or Roman script, English, and common Bhojpuri words, mixed in one sentence.</p></div>
-          <div class="faq__item"><h3>Does Payday work on a keypad phone?</h3><p>Not yet. It runs in Chrome or Edge today; a toll-free voice line for keypad phones comes next.</p></div>
+          <div class="faq__item"><h3>Does Payday work on a keypad phone?</h3><p>Not yet. It is built for Chrome or Edge; a toll-free voice line for keypad phones comes next.</p></div>
           <div class="faq__item"><h3>What if Payday mishears a number?</h3><p>It reads every number back and saves nothing until you say haan. Say nahi and the right number to fix it.</p></div>
-          <div class="faq__item faq__item--wide"><h3>Who sees a worker's wage diary?</h3><p>Only the worker. A contractor gets a summary only when the worker asks Payday to send one.</p></div>
-          <div class="faq__item"><h3>What does Payday cost a worker?</h3><p>Nothing. Labour NGOs, unions and CSR partners pay to run it for the workers they support.</p></div>
+          <div class="faq__item faq__item--wide"><h3>Who sees a worker's wage diary?</h3><p>This prototype has no login, so anyone who can open the app can see it. Private accounts come before any pilot.</p></div>
+          <div class="faq__item"><h3>What does Payday cost a worker?</h3><p>The prototype is free. The plan is for NGOs, unions or CSR budgets to fund it; no partner has signed yet.</p></div>
         </div>
       </div>
     </div>
@@ -488,7 +488,7 @@
     <div class="closing__cta close--type">
       <div class="section-head">
         <h2 id="close-h">Log a day's work in your browser</h2>
-        <p class="t-small muted">Works in Chrome or Edge. No sign-up and no API key.</p>
+        <p class="t-small muted">Built for Chrome or Edge. No sign-up and no API key.</p>
       </div>
       <a class="btn btn--primary btn--xl btn--wide" href="/">Open the app<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
     </div>
