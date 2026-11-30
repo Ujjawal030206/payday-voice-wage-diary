@@ -54,7 +54,7 @@ The **Demo panel** under the mic sends the same sentences without a microphone. 
 
 ## Third-party code
 
-`public/about/assets` is the kit of the open-source [taste-skill](https://github.com/Leonxlnx/taste-skill) (MIT), used for the website only. The app, server, parser, conversation engine and tests are written for this project.
+`public/about/assets` holds the parts the website uses from the open-source [taste-skill](https://github.com/Leonxlnx/taste-skill) (MIT). It is not used by the app. The app, server, parser, conversation engine and tests are written for this project.
 
 ## How it is built
 
