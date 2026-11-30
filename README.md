@@ -4,6 +4,8 @@ Payday is a voice-first wage diary for daily-wage construction workers in India.
 
 Theme: **Livelihoods and small business**.
 
+**Live demo:** https://ujjawal030206.github.io/payday-voice-wage-diary/ ([website](https://ujjawal030206.github.io/payday-voice-wage-diary/about/)). It is a static copy from the `gh-pages` branch: it runs without the Node server, and each visitor gets their own demo ledger, kept in their browser. Voice clips last until the page is reloaded.
+
 ## Run it
 
 ```powershell
@@ -48,7 +50,7 @@ The **Demo panel** under the mic sends the same sentences without a microphone. 
 
 ## Known limits
 
-- Single-user prototype with no login: anyone who can open the app can see and change the ledger. Use demo data only.
+- Single-user prototype with no login: when run with Docker or Node, anyone who can open the app can see and change the ledger. Use demo data only.
 - Tested with typed and scripted sentences. Live microphone accuracy has not been measured, and it has not been tested with workers on a site.
 - The 90-day count is the worker's own record. Each welfare board decides what proof it accepts.
 
